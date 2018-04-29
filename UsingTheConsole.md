@@ -12,7 +12,7 @@ Pictures of the three panels and the keyboard as they appeared on a real 220 can
 
 # The Main Panel
 
-In the retro-220 emulator, main panel looks like this:
+In the retro-220 emulator, the main panel looks like this:
 
 ![220 Supervisory Panel](images/ControlConsoleMainPanel.png)
 
@@ -86,10 +86,10 @@ The center group in this row contains the main operation switches for the system
 
 The right-most group in this row contains switches used primarily for debugging.
 
-  * **KEYBOARD** -- Clicking this momentary switch enables the decimal keyboard for input. This switch is active only when the Processor is halted and the blue **RUN** lamp must be off. The emulator implements this keyboard in a separate window that is not displayed by default. When the keyboard is enabled, the emulator will open the window if necessary and give it the focus. Operation of the keyboard is discussed in the next section.
+  * **KEYBOARD** -- Clicking this momentary switch enables the decimal keyboard for input. This switch is active only when the Processor is halted and the blue **RUN** lamp is off. The emulator implements this keyboard in a separate window that is not displayed by default. When the keyboard is enabled, the emulator will open the window if necessary and give it the focus. Operation of the keyboard is discussed in the next section.
   * **"S" ON** -- Setting this switch to the on position enables the Processor to stop when the address specified in the S register matches the address in either the C or P register. The actual conditions for the stop are determined by the next three switches.
   * **UNITS** -- Setting this switch to the on position causes the Processor to compare only the low-order (units) digit of the S register to the corresponding digit of the C or P register. When this switch is off, the Processor compares all four digits of the stop address.
-  * **"S" to P** -- Setting this switch to the on position causes the Processor to stop when the contents of S matches the contents of P. The comparison is made during the Fetch Phase as the C register is being loaded from the address specified by the P register. As a normal part of Fetch, the P register is counted up one after the C register is loaded, so the Processor will stop with the address in P one greater than that in S.
+  * **"S" to P** -- Setting this switch to the on position causes the Processor to stop when the contents of S matches the contents of P. The comparison is made during the Fetch Phase after the C register is loaded from the address specified by the P register and any B-register indexing has been applied. As a normal part of Fetch, the P register is counted up one after the C register is loaded, so the Processor will stop with the address in P one greater than that in S.
   * **"S" to C** -- Setting this switch to the on position causes the Processor to stop when the contents of S matches the low-order four digits of the C register. The comparison is made at the end of the Execute Phase, so it is possible to use both the **"S" to P** and **"S" to C** switches simultaneously.
   * **RESET TRANSFER** -- This momentary switch is normally used to regain control of the Processor after a system halt or hung input/output operation. Clicking the switch does the following:
     1. If the Processor is running, it is halted. If an input/output operation is in progress, it is terminated.
@@ -100,7 +100,7 @@ The right-most group in this row contains switches used primarily for debugging.
 
 ## Interval Timer
 
-The 220 had a mechanical timer that ran whenever the blue **RUN** lamp was lit. The timer was in a separate case attached to the console desk by a cable. It was typically used to measure run times for programs. In the emulator, this timer is implemented at the bottom-center of the main panel. It counts in seconds and tenths up to 9999.9 seconds, then wraps around to zero. It can be reset to zero manually by clicking the black **ZERO TIMER** button to its left.
+The 220 had a mechanical timer that ran whenever the blue **RUN** lamp was lit. The timer was in a separate case attached to the console desk by a cable. It was typically used to measure run times for programs. In the emulator, this timer is implemented at the bottom-center of the main panel. It counts in seconds and tenths up to 9999.9, then wraps around to zero. It can be reset to zero manually by clicking the black **ZERO TIMER** button to its left.
 
 
 ## Power Off Button
@@ -118,7 +118,7 @@ The keyboard window is not displayed by default. When the Processor is halted, y
 
 You can operate the keyboard in two ways. First, you can simply click on the keys. Second, when the keyboard window has the focus, you can press corresponding keys on your workstation keyboard, as explained below.
 
-Activating the decimal keys `0`-`9` on the keyboard (or the corresponding keys on your workstation keyboard) enter digits into the D register. Each digit enters the low-order position of that register, shifting any existing digits to the left. Any non-zero digit in the high-order (sign) position of the register is shifted off and lost. If you make a mistake entering digits, you can either clear the D register using its large white right-hand button, or you can simply continue entering digits (possibly with some leading zeroes to clear out existing digits) until the correct value is in the register.
+Activating the decimal keys `0`-`9` on the keyboard (or the corresponding keys on your workstation keyboard) enters digits into the D register. Each digit enters the low-order position of that register, shifting any existing digits to the left. Any non-zero digit in the high-order (sign) position of the register is shifted off and lost. If you make a mistake entering digits, you can either clear the D register using its large white right-hand button, or you can simply continue entering digits (possibly with some leading zeroes to clear out existing digits) until the correct value is in the register.
 
 The **ADD** key ("`+`" on your workstation keyboard) is normally used with the Keyboard Add (KAD, 08) instruction. When this instruction is executed, the Processor halts and enables the keyboard. You normally enter digits at this point, and when the ADD key is clicked, the contents of the D register are added as a signed integer to the contents of the A register, and the Processor resumes execution.
 
@@ -159,7 +159,7 @@ Method 1: Finger-boning the Console lamps.
 
 The following screen shot shows the panel as it should be set to run the Hello World program at address 0090:
 
-![Set up to run program at 0090](images/Preloaded-Program-Setup.png)
+![Set up to run program at address 0090](images/Preloaded-Program-Setup.png)
 
 Method 2: Using the Console Keyboard.
 

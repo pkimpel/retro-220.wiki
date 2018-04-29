@@ -14,7 +14,7 @@ The 220 TSU had an unusual design for its time. Each drive was in a waist-high c
 
 ![220 Tape Storage Units](images/GeorgiaTech-220-uac375_va3274_3fc7ccd1c2.jpg)
 
-See Section 2.2 in the [Handbook of Operating Procedures for the Burroughs 220](http://bitsavers.org/pdf/burroughs/electrodata/220/5023_B220_OperatingProcedures_Nov59.pdf) for a description of the drives and their operation, and Section 4 in the [Operational Characteristics of the Burroughs 220](http://bitsavers.org/pdf/burroughs/electrodata/220/5020A_B220_OperCharac_Aug60.pdf) for a detailed description of the block format, drive capabilities, and instructions that controlled the drives.
+See Section 2.2 in the _[Handbook of Operating Procedures for the Burroughs 220](http://bitsavers.org/pdf/burroughs/electrodata/220/5023_B220_OperatingProcedures_Nov59.pdf)_ for a description of the drives and their operation, and Section 4 in the _[Operational Characteristics of the Burroughs 220](http://bitsavers.org/pdf/burroughs/electrodata/220/5020A_B220_OperCharac_Aug60.pdf)_ for a detailed description of the block format, drive capabilities, and instructions that controlled the drives.
 
 <!--
 The DataFile is discussed in a [[separate wiki page|UsingTheDataFile]].
@@ -32,7 +32,7 @@ For more background on magnetic tape for the 220, see the following two posts on
 
 The TSU used a 0.75-inch wide tape with a plastic base, wound on metal reels. Each reel could hold up to 3500 feet of tape. Data was recorded in six tracks -- four data tracks encoded as BCD digits, an even-parity track, and a control track. The tape physically supported 12 tracks, however, so data was recorded in two "lanes" along the length of the tape, with the tracks of the two lanes being interleaved. The 220's tape search and scan instructions provided the ability to switch between lanes; read, write, and positioning instructions operated on only the currently-selected lane.
 
-Data was recorded on the tape in variable-length blocks that could range in size from 10-100 words. A full reel of tape could store about 6870 100-word blocks. Each word in a block consisted of 11 data digits (including sign) plus a spacer digit. Each block held an additional 72 digits representing control data and inter-block gap. The tape moved at 120 inches/second, recording at 208.33 bits/inch. Rewind speed was the same as read/write speed, so rewinding a full 3500-foot tape took almost six minutes.
+Data was recorded on the tape in variable-length blocks that could range in size from 10-100 words. A full reel of tape could store about 6830 100-word blocks per lane. Each word in a block consisted of 11 data digits (including sign) plus a spacer digit. Each block held an additional 72 digits representing control data and inter-block gap. The tape moved at 120 inches/second, recording at 208.33 bits/inch. Rewind speed was the same as read/write speed, so rewinding a full 3500-foot tape took almost six minutes.
 
 The Tape Control Unit supported reading, writing, or spacing (skipping) up to 10 blocks with a single instruction. The block format allowed a drive to overwrite existing blocks on a tape reliably, something that was not practical with the variable-length block scheme of IBM tape drives that later became the de facto standard.
 
@@ -66,7 +66,7 @@ The physical TCU had additional panels that reflected the status of circuits inv
 
 The emulator displays the TCU to indicate the status of tape operations. Except to recover from some error conditions, you do not need to interact with it, and can minimize the window if desired.
 
-The **CLEAR** button is used to reset the TCU. This is often needed to clear status from the unit after attempting to access a not-ready or non-present drive, and to recover from certain tape positioning errors.
+The **CLEAR** button is used to reset the TCU. This is often needed to clear status from the unit after attempting to access a not-ready or non-present drive, and to recover from certain tape positioning errors. This button functions identically to the **TCU CLEAR** switch on the Control Console.
 
 The left-most register on the panel contains a number of "toggles" or flip-flops that indicate the status of a tape operation. This contains the lamps from the left-most register on the Tape Control Unit (see Figure 2-13 in the _Operating Procedures_ manual), plus a couple of lamps that were located in other registers. Some of these are undocumented. Only the ones we have information for are mentioned below:
 
@@ -105,7 +105,7 @@ Across the top of the window representing the tape drive is a series of blue lam
     * **ON** -- The drive has been placed on line, and if no other conditions inhibit it, is ready for use by the processor.
     * **STANDBY** -- The drive is off line and in a not-ready condition.
 
-To the right of these lamps is an area that contain a number of annunciators that light to indicate the status of the drive. After a tape image has been loaded into the drive, a small icon representing a tape reel will appear in this area. The icon will spin in response emulated tape motion in the drive. The annunicators are:
+To the right of these lamps is an area that contains a number of annunciators that light to indicate the status of the drive. After a tape image has been loaded into the drive, a small icon representing a tape reel will also appear in this area. The icon will spin in response emulated tape motion in the drive. The annunicators are:
 
   * **UNLOADED** -- no tape image is presently loaded in the drive. This annunciator appears in place of the reel icon.
   * **LANE _n_** -- indicates the currently-selected lane for the tape image. This annunciator appears only when a tape image is loaded in the drive.
@@ -115,8 +115,8 @@ To the right of these lamps is an area that contain a number of annunciators tha
 
 The second row of controls on the panel consist of a set of buttons that control the drive:
 
-  * **LOAD** -- clicking this button will initiate loading of a tape image into the drive. This button was not present on physical 220 drives and is an artifact of the emulator. See the section [Loading Tape and Unloading Tape Image Files](loading-and-unloading-tape-image-files) below for more information. The button is active only when no tape image is currently loaded.
-  * **UNLOAD** -- clicking this button will initiate unloading of a tape image from the drive. This button is also an artifact of the emulator. See the section [Loading Tape and Unloading Tape Image Files](loading-and-unloading-tape-image-files) below for more information. The button is active only when a tape image is currently loaded, the tape is rewound (the **AT BOT** annunciator is lit) and Transport Power is in Standby.
+  * **LOAD** -- clicking this button will initiate loading of a tape image into the drive. This button was not present on physical 220 drives and is an artifact of the emulator. See the section [Loading and Unloading Tape Image Files](#loading-and-unloading-tape-image-files) below for more information. The button is active only when no tape image is currently loaded.
+  * **UNLOAD** -- clicking this button will initiate unloading of a tape image from the drive. This button is also an artifact of the emulator. See the section [Loading and Unloading Tape Image Files](#loading-and-unloading-tape-image-files) below for more information. The button is active only when a tape image is currently loaded, the tape is rewound (the **AT BOT** annunciator is lit) and Transport Power is in Standby.
   * **REWIND** -- clicking this button will initiate a manual rewind of the tape image. It is active only when a tape image is loaded and Transport Power is in Standby.
   * **ON** -- clicking the button will place the drive on line. It is active only when a tape image is loaded.
   * **ST'DBY** -- Standby. Clicking this button will place the drive off-line. It is active only when a tape image is loaded and the drive is on line.
@@ -126,15 +126,20 @@ The third row of controls on the panel consists of more buttons and the unit des
   * **RWLR** -- Rewind Lockout Release. Clicking this button will release the drive from a rewind locking condition, indicated by the **RWL** lamp being lit. The button is inactive when rewind lockout is not in effect.
   * **WRITE** -- Clicking this button will remove write protection, enable writing to the mounted tape image, and turn off the **NOT WRITE** lamp. The button is active only when a tape image is mounted in the drive.
   * **NOT WRITE** Clicking this button will turn on write protection, disable writing to the mounted tape image, and turn on the **NOT WRITE** lamp. The button is active only when a tape image is mounted in the drive.
-  * **UNIT DESIGNATE** -- this pull-down list determines the logical unit number of the drive. This is the unit number that tape instructions in the processor reference. No two drives should have the same logical number at the same time. If two or more drives are assigned the same number simultaneously, tape operations against that unit number will act as if the unit is not ready. Selecting **LOCAL** from the list will place the unit in a not-ready status and illuminate the **NOT READY** lamp.
+  * **UNIT DESIGNATE** -- this pull-down list determines the logical unit number of the drive. This is the unit number that tape instructions in the processor reference. No two drives in ready status should have the same logical number at the same time. If two or more drives are assigned the same number simultaneously, tape operations against that unit number will act as if the unit is not ready. Selecting **LOCAL** from the list will place the unit in a not-ready status and illuminate the **NOT READY** lamp.
 
-The unit designation for each unit is persisted in the system configuration and restored after an emulator restart. Otherwise, the drive is initialized in an unloaded state.
+The unit designation for each unit is persisted in the system configuration and restored after an emulator restart. The drive is otherwise initialized in an unloaded state.
 
 The progress meter at the bottom of the window shows the relative amount of tape left on the supply reel when a tape image has been mounted in the drive. As the tape moves forward, the meter bar will diminish towards the left; as the tape moves backward, the bar will increase towards the right
 
 Above the progress meter is the name of the tape image file currently loaded into the drive, if any. If an "edited" (blank) tape image has been loaded, this will read "(Edited tape)". If a pre-formatted tape image has been loaded, this will show the size of the blocks with which the image has been formatted.
 
+
 ### Loading and Unloading Tape Image Files
+
+This section describes how to load and unload tape images in the TSU.
+
+#### Loading Tape Images
 
 The **LOAD** button is used to mount a reel of tape, in the form of a tape-image file, into the TSU. This button is active only when no tape is presently loaded in the drive and Transport Power is in Standby. Clicking this button will open a tape-loader dialog box:
 
@@ -143,23 +148,27 @@ The **LOAD** button is used to mount a reel of tape, in the form of a tape-image
 There are three ways to load a tape image using this dialog box:
 
   1. To load a new "edited" tape (i.e., one that has been erased and has no blocks written on it), select "(Edited tape)" from the **Format** pull-down list and click the **OK** button.
-  2. To load a new tape that has been erased and formatted with blocks of a certain size, select the block size from the **Format** pull-down list and click the **OK** button. The list allows you to select block sizes from 10 to 100 words in 10-word increments. The blocks will be filled with words of zeroes.
+  2. To load a new tape that has been erased and formatted with blocks of a certain size, select the block size from the **Format** pull-down list and click the **OK** button. The list allows you to select block sizes from 10 to 100 words in 10-word increments. The blocks will be filled with words of zeroes. This capability is an artifact of the emulator and was not present ona real 220.
   3. To load an existing tape-image file, first use the file picker on the window to select the file, then click the **OK** button.
 
-A checkbox on the tape-loader dialog allows you to specify whether the tape image initially should be write-enabled or write-protected. This will set the **NOT WRITE** lamp accordingly on the TSU panel. Write protection may be changed at any time while a tape is loaded by clicking the **WRITE** and **NOT WRITE** buttons on the TSU panel. Tape images loaded from a file are by default write-protected. Newly created edited and formatted tape images are by default write-enabled.
-
-Internally, the tape images are created as if their reels are 3500 feet in length. A tape formatted for 10-word blocks will hold approximately 45,260 blocks per lane. A tape formatted for 100-word blocks will hold approximately 6,832 blocks per lane. The number of blocks per lane on a tape image file is determined by the contents of the file, as discussed below in the next section.
+A checkbox on the tape-loader dialog allows you to specify whether the tape image initially should be write-enabled or write-protected. This will set the **NOT WRITE** lamp accordingly on the TSU panel. Write protection may be changed at any time while a tape is loaded by clicking the **WRITE** or **NOT WRITE** buttons on the TSU panel. Tape images loaded from a file are by default write-protected. Newly created edited and formatted tape images are by default write-enabled.
 
 After a tape is loaded into the drive, the tape-loader dialog will close and a small tape-reel icon will display on the right side of the TSU panel. This icon will rotate as tape commands emulate tape motion in the drive.
 
 To make the drive ready and place it on line, click the **ON** button to switch Transport Power from Standby to On. The **NOT READY** lamp should extinguish.
 
+Internally, the tape images are created as if their reels are 3500 feet in length. A tape formatted for 10-word blocks will hold approximately 45,260 blocks per lane. A tape formatted for 100-word blocks will hold approximately 6,832 blocks per lane. The number of blocks per lane on a tape image file is determined by the contents of the file, as discussed below in the next section.
+
+#### Unloading Tape Images
+
 To unload a tape image, first click the **ST'DBY** button on the TSU panel to take the unit off line. If the tape is not completely rewound, click the **REWIND** button to rewind the tape. Once the **AT BOT** annunciator is lit, click the **UNLOAD** button. At that point, one of two things will happen:
 
-  * If the internal tape image has not been written to since it was loaded, it will simply be discarded.
-  * If the internal tape image has been written to, an alert will pop up, asking if you want to save the tape image. Clicking **OK** will unload the image in the drive, and format it as text in a new, temporary window. From this temporary window you can copy or save the text to a file. The format of this text is described in the next section. Clicking the **Cancel** button will discard the tape image.
+  1. If the internal tape image has not been written to since it was loaded, it will simply be discarded.
+  2. If the internal tape image has been written to, an alert will pop up, asking if you want to save the tape image. Clicking **OK** will unload the image in the drive, and format it as text in a new, temporary window. From this temporary window you can copy or save the text to a file. The format of this text is described in the next section. Clicking the **Cancel** button will discard the tape image.
 
-It is important to note that if you load a tape image from a file, subsequent tape operations work against the internal tape image, not the file. Therefore, if you discard the tape image, the original file will remain unmodified. If you wish the original image to be updated, save the internal image as the same name.
+It is important to note that if you load a tape image from a file, subsequent tape operations work against the internal tape image, not the file. Therefore, if you discard the tape image, the original file will remain unmodified. If you wish the original image to be updated, unload the internal image and save it as the same file name.
+
+It is also important to note that any tape images loaded in the drives are lost when the system is powered off. If you wish to keep an updated tape image, you must unload and save it before powering off the system.
 
 
 ## Format of Tape Image Files
@@ -186,7 +195,7 @@ When loading a tape image file, parsing of the lines in the file proceeds as fol
 
 When unloading a tape image, the emulator will compress the tape image text in two ways:
 
-  * It will trim zero words from the end of each line. If the blocks from both lanes are entirely zero, that line in the unloaded image will consist only of the lane and preface fields.
+  * It will trim zero words from the end of each line. If the block words are entirely zero, that line in the unloaded image will consist only of the lane and preface fields.
   * Duplicate adjacent blocks will be collapsed into one line with a repeat factor preceding the lane number.
 
 This format has been designed to create and maintain tape image files with a simple text editor. Most spreadsheet programs will read and write comma-delimited text files, so they can be used as well to view and edit tape image files.

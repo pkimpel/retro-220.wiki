@@ -1,8 +1,8 @@
 # Using the SPO, Teletype, and Paper Tape
 
-The Burroughs 220 supported teletype printers and punched paper tape devices. Collectively these were known as the "console" devices. A 220 system could support up to 10 paper-tape readers plus any combination of up to 10 teletype printers and paper tape punches. Every system had an additional teletype known as the Supervisory Print-Out, or SPO (pronounced "spoh").
+The Burroughs 220 supported teletype printers and punched paper tape devices. Collectively these were known as the "console" devices. A 220 system could support up to 10 paper-tape readers plus any combination of up to 10 teletype printers and paper tape punches. Every system had an additional teletype known as the Supervisory Print-Out, or SPO (pronounced "spOH").
 
-See Section 2 in the _[Handbook of Operating Procedures for the Burroughs 220](http://bitsavers.org/pdf/burroughs/electrodata/220/5023_B220_OperatingProcedures_Nov59.pdf)_ for a description of the paper-tape devices and Section 3 of that manual for a description of the SPO and teletype printers. See Sections and 5 in the _[Operational Characteristics of the Burroughs 220](http://bitsavers.org/pdf/burroughs/electrodata/220/5020A_B220_OperCharac_Aug60.pdf)_ for information on the instructions used with these devices.
+See Section 2 in the _[Handbook of Operating Procedures for the Burroughs 220](http://bitsavers.org/pdf/burroughs/electrodata/220/5023_B220_OperatingProcedures_Nov59.pdf)_ for a description of the paper-tape devices and Section 3 of that manual for a description of the SPO and teletype printers. See Sections 3 and 5 in the _[Operational Characteristics of the Burroughs 220](http://bitsavers.org/pdf/burroughs/electrodata/220/5020A_B220_OperCharac_Aug60.pdf)_ for information on the instructions used with these devices.
 
 
 ## 220 SPO and Teletype Units
@@ -17,7 +17,7 @@ The emulator models the printer using a window similar to this:
 
 The print area has a default width of 72 columns, although this can be changed on the control panel as discussed below. Printing beyond the configured width will cause the printer to perform a new-line operation automatically. The printer counts lines as it prints. Printing a form-feed character will cause the printer to slew to the top of the next page. Pages are considered to consist of 66 lines (11 inches at six lines per inch).
 
-The printer window can be resized like any other window, and the "paper" area will resize with it. Lines that scroll off the visible portion of the paper area are retained in memory, and can be viewed by scrolling back the paper area. The maximum capacity of the paper area is 15,000 lines (about 250 pages -- 25 hours of printing). Exceeding this capacity will cause the oldest lines to be discarded.
+The printer window can be resized like any other window, and the "paper" area will resize with it. Lines that scroll off the visible portion of the paper area are retained in memory, and can be viewed by scrolling back the paper area. The maximum capacity of the paper area is 15,000 lines (about 225 pages -- 25 hours of printing). Exceeding this capacity will cause the oldest lines to be discarded.
 
 At the top of the printer window are three buttons:
 
@@ -49,7 +49,7 @@ The second row of controls on the panel consists of toggle switches.
 
 The **SPEED** switch is an artifact of the emulator and was not present on a real 220. Burroughs developed an early high-speed, electrostatic printer known as the "Whippet." This printer could be substituted for a Model 28 teletype printer. With this switch in the up position, the emulator models the Whippet and outputs at 5000 characters/second. With the switch in the down position, the printer outputs at the standard teletype speed of 10 characters/second.
 
-The remaining switches, labeled **SPO**, **1**, **2**,... **0**, designate the unit address(es) to which the printer will respond. Note than an individual printer can get configured to respond to more than one address.
+The remaining switches, labeled **SPO**, **1**, **2**,... **0**, designate the unit address(es) to which the printer will respond. Note than an individual printer can be configured to respond to more than one address.
 
 The console printers and paper-tape punches were connected to the system by means of a daisy-chain arrangement, and shared the same set of unit numbers. The unit numbers were specified in the SPO and paper-tape output instructions. When the Processor sent data to one of these devices, the first device in the daisy-chain that was configured to respond to the unit number (i.e., the device cabled closest to the system) output the data. Any other devices further down the chain did not receive the data. This allowed the devices to be reconfigured easily to match the unit numbers used by a given program, and also allowed them to be substituted for each other. A teletype printer could be substituted for a paper-tape punch and vice versa. A paper-tape punch could even be used as the SPO, although this was not typically done.
 
@@ -58,7 +58,7 @@ Therefore, the 11 switches on the second row of the printer control panel select
 
 ## Paper Tape Reader Units
 
-The emulator models high-speed optical paper-tape reader used with the 220. The optical reader works at 500 or 1000 characters/second, determined by a switch setting discussed below. The reader could stop on a single character. It used 7/8-inch paper tape and a seven-level code compatible with the IBM 046 Paper Tape to Card Converter.
+The emulator models the high-speed optical paper-tape reader used with the 220. The optical reader works at 500 or 1000 characters/second, determined by a switch setting discussed below. The reader could stop on a single character. It used 7/8-inch paper tape and a seven-level code compatible with the IBM 046 Paper Tape to Card Converter.
 
 ![220 Paper Tape Reader](images/PaperTapeReader.png)
 
@@ -82,7 +82,7 @@ At the bottom of the window is a white area. As the reader is operating, the dat
 
 ### Paper Tape File Format
 
-You prepare a "paper tape" for the emulator as an ordinary text file. Each line in the file represents one word to be read by the system. New-lines (or the end of file) are interpreted as end-of-word characters. A new-line may be:
+You prepare a "paper tape" for the emulator as an ordinary text file. Each line in the file represents one word to be read by the system. New-lines are interpreted as end-of-word characters. If a file does not end with a new-line, the end-of-file acts as end-of-word. A new-line may be:
 
   * a carriage-return followed by line-feed (ASCII hex 0D0A, the Windows convention)
   * a line-feed (ASCII hex 0A, the Unix/Linux convention)

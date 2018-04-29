@@ -1,18 +1,18 @@
 # Configuring the retro-220 Emulator #
 
 
-This page describes how to configure peripheral devices for the emulator.
+This page describes how to configure the system and peripheral devices for the emulator.
 
 
 ## The Configuration Window
 
-The emulator home page has a second button below the picture of the 220 system, labeled **Configure System**.
+The emulator home page has a button below the picture of the 220 system labeled **Configure System**.
 
 ![retro-220 Emulator Home page](images/B220-Home.png)
 
-Clicking that second button opens a sub-window, which shows the current system configuration and allows you to change it. The button is enabled -- and the configuration can be accessed -- only when the emulator is in a powered-down state. This is the state immediately after loading the home page into your browser or after clicking the **POWER OFF** button on the Control Console.
+Clicking that button opens a sub-window that shows the current system configuration and allows you to change it. The button is enabled -- and the configuration can be accessed -- only when the emulator is in a powered-down state. This is the state immediately after loading the home page into your browser or after clicking the **POWER OFF** button on the Control Console.
 
-The configuration sub-window is rather large, and will scroll on most displays. It looks similar to this, in two parts:
+The configuration sub-window is rather large, and will scroll on most displays. It looks similar to the following, which has been divided into two images:
 
 ![retro-220 Emulator Configuration Window, part 1](images/B220-Config-1.png)
 
@@ -86,6 +86,8 @@ The unit number can also be set on the control panel for the unit. Teletype pane
 
 If a 220 program attempts to address a teletype or punch unit number for which no device has been configured to respond, the system will halt with a Paper Tape Check alarm.
 
+You can also specify the end-of-word formatting option from the **Format** pull-down list for each unit. The **Cols** and **Tabs** show the carriage width and horizontal tab stops configured for each unit, but these can be changed only on the teletype unit panel. See [[Using the SPO, Teletype, and Paper Tape|UsingTheSPOAndPaperTape]] for details.
+
 
 ## Cardatron Units
 
@@ -109,4 +111,4 @@ Magnetic tape units are identified in two ways. Each of the ten possible units i
 
 The System Configuration window allows you to specify the type of unit for each of the ten physical connections to the system. You also specify the _initial_ unit designate for each of the devices on the configuration window. This can be changed on the individual units once the emulator has initialized and the unit windows are displayed. Changes made on the unit windows will be recorded in the configuration data and persisted across browser sessions.
 
-Note that the contents of tape reels for the Tape Storage Units are _not_ persisted across browser sessions. All units are implicitly unloaded after the emulator initializes. When you shut down the emulator by pressing the **POWER OFF** button on the Supervisory Panel, the contents of all mounted reels of tape are lost. To save data that has been written to tape, you must manually unload the tape and save its contents.
+Note that the contents of tape reels for the Tape Storage Units are _not_ persisted across browser sessions. All units are implicitly unloaded after the emulator initializes. When you shut down the emulator by pressing the **POWER OFF** button on the Supervisory Panel, the contents of all mounted reels of tape are lost. To save data that has been written to tape, you must manually unload the tape and save its contents before powering off the system.

@@ -10,7 +10,7 @@ The emulator runs in a standard graphical web browser. It is written entirely in
 
 To set up and use the web-based emulator, you will need to do the following things, which are discussed in more detail in the sections below:
 
-  * Use a suitable web browser -- at present, that means Mozilla Firefox, Google Chrome, or Apple Safari. See following section on [The Web Browser](#the-web-browser).
+  * Use a suitable web browser -- at present, that means Mozilla Firefox, Google Chrome, or Apple Safari. See the following section on [The Web Browser](#the-web-browser).
   * Optionally, download and set up the emulator files on a web server. Instead of using your own web server, you can run the emulator from our hosting site. See the following sections on [The Web Server](#the-web-server) and [The Emulator Files](#the-emulator-files).
   * In your web browser, access the **`webUI/B220.html`** home page from the web server to run the emulator. See the following section on [Starting the Emulator](#starting-the-emulator).
 
@@ -111,7 +111,7 @@ The Burroughs PDF document archive at [bitsavers.org](http://bitsavers.org/pdf/b
 
 Since the retro-220 emulator user interface is designed to mimic the consoles and control panels of a real 220, you must be somewhat familiar with the way those consoles and panels worked. The best guide is the _Operating Procedures_ manual cited above.
 
-Emulator operation and some background on the 220 system are also described in the following articles on Tom Sawyer's 205 and 220 blog:
+Emulator operation and some background on the 220 system are also described in the following article on Tom Sawyer's 205 and 220 blog:
 
   * [Introducing the Burroughs 220](http://datatron.blogspot.com/2018/02/introducing-burroughs-220.html).
 
