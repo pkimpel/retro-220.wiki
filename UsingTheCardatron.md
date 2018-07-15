@@ -13,13 +13,13 @@ See section 2.3 in the _[Handbook of Operating Procedures for the Burroughs 220]
 
 ## Cardatron Control Unit
 
-The Control Unit is the interface between the Input and Output Units and the 220 processor and memory. It also routes I/O commands to the appropriate Input or Output Unit and assures that only one unit is communicating with the processor at a time. The Control Unit had seven slots into which Input and Output Units could be plugged. By convention, Input Units were numbered starting at one from the left end of row of slots; Output Units were numbered from one starting from the right end.
+The Control Unit is the interface between the Input and Output Units and the 220 processor and memory. It also routes I/O commands to the appropriate Input or Output Unit and assures that only one unit is communicating with the processor at a time. The Control Unit had seven slots into which Input and Output Units could be plugged. By convention, Input Units were numbered starting at one from the left end of the slots; Output Units were numbered from one starting from the right end.
 
 In the emulator, the Control Unit has a small window showing its status:
 
 ![Cardatron Control Unit](images/CardatronControlPanel.png)
 
-The **OU** lamp is on if last I/O was to an Output Unit and off if to an Input Unit.
+The **OU** lamp is on if the last I/O was to an Output Unit and off if to an Input Unit.
 
 The **UD**_n_ lamps indicate in binary the unit number last addressed. Note that the unit number is qualified by the **OU** lamp, indicating whether it was an Input or an Output Unit.
 
@@ -32,8 +32,6 @@ The **BW** lamp indicates a "buffer write" operation is in progress, i.e., a dat
 The **FL** lamp indicates a "format load" operation has been initiated to load one of the format bands from 220 memory. This lamp stays on after the load completes until the next command is issued by the Processor to the Control Unit.
 
 The **CLEAR** button clears the Cardatron Control Unit. It does not clear the individual Input and Output Units. You should seldom need to use this.
-
-See the section [Loading Object Decks](#loading-object-decks), below, for details on how the Control Unit is normally used with the emulator.
 
 
 ## Cardatron Input Unit
@@ -48,11 +46,11 @@ The **NO FORMAT** button lights and the reader goes not ready if the Input Unit 
 
 The **SM** (Start Machine) lamp lights while the card reader is in the process of reading a card and transferring the numeric and zone column data to the buffer drum. The lamp goes out after the card is read and the unit is waiting for the processor to read the buffer.
 
-The **RLO** (Reload Lockout) lamp lights when reload lockout is in effect for the unit.
+The **RLO** (Reload Lockout) lamp lights when reload lockout is in effect for the unit. Reload Lockout is activated by the /41 digit in the instruction word. It prevents the next card being read and transferred to the buffer drum. It was normally used to read the same card image more than once, or to delay reading the next card until after one or more format bands had been loaded. Reload Lockout is released by executing an CRD or CRF instruction that does not specify Reload Lockout.
 
-The **FLO** (Format Lockout) lamp lights when reload lockout has been initiated by a 8-punch in the format-selection column of the card instead of the low-order bit in the k-digit of a CDR or CDRF instruction. Reload lockout inhibits the reading of the next card and retains the data from this card in the Cardatron Input Unit's buffer drum so that it can be reread. Whenever **FLO** is lit, **RLO** will also be lit.
+The **FLO** (Format Lockout) lamp lights when Reload lockout has been initiated by a 8-punch in the format-selection column of the card instead of the /41 digit of a CRD or CRF instruction. Format Lockout functions the same as Reload Lockout and is released the same way. Whenever **FLO** is lit, **RLO** will also be lit.
 
-Format Lockout was always signaled by a multiple punch in the format-select column of the card. The 8-punch set Format Lockout, and the second punch (1-7) specified the format band to be used for the card. Trying to simulate multiple card-column punches with ASCII characters in a text file is a little awkward, but the following characters in the format column can be used to initiate format lockout:
+Format Lockout was always signaled by a multiple punch in the format-select column of a card. The 8-punch set Format Lockout, and the second punch in rows 1-7 specified the format band to be used for the card. Trying to simulate multiple card-column punches with ASCII characters in a text file is a little awkward, but the following ASCII characters in the format column can be used to initiate Format Lockout:
 
   * ` \` ` = 1-8 punch (grave accent)
   * `:` = 2-8 punch
@@ -62,7 +60,7 @@ Format Lockout was always signaled by a multiple punch in the format-select colu
   * `=` = 6-8 punch
   * `"` = 7-8 punch (double quote)
 
-The following additional characters will also set Format Lockout and can be used if you need the corresponding numeric code from the column (5, 6, or 7) to be stored in memory for that column:
+The following additional ASCII characters will also set Format Lockout and can be used if you need the corresponding numeric code from the column (5, 6, or 7) to be stored in memory for that column:
 
   * `|` = 5-8 punch (vertical bar)
   * `}` = 6-8 punch
@@ -74,7 +72,7 @@ The **FORMAT SELECT** pull-down list is an artifact of the emulator and did not 
 
 This control is provided in the emulator as a convenience for reading text file "decks" that may not have a column set aside to select a format band.
 
-The **FORMAT COL** pull-down list specifies the card column from which the format band selection (and possibly, format lockout signal) will be taken. Since columns 1 and 80 were common choices for format columns, 80 appears first in the list.
+The **FORMAT COL** pull-down list specifies the card column from which the format band selection (and possibly, Format Lockout signal) will be taken. Since columns 1 and 80 were common choices for format columns, 80 appears first in the list.
 
 The **CLEAR** button clears the Input Unit and resets it to a default status. It does not, however, empty the input hopper.
 
@@ -82,9 +80,9 @@ The **file-picker control** (with a button typically labeled **Browse...** or **
 
 The **INPUT HOPPER** progress bar below the file-picker control shows the relative amount of data left in the input hopper of the reader. The bar advances to its far right position each time a file is loaded into the reader. As cards are read, the bar diminishes to its left in proportion to the amount of data that remains to be read.
 
-When the reader is in a not-ready condition (the **STOP** lamp is lit), clicking anywhere in the progress bar will display a dialog box asking if you want to empty the input hopper. If you reply in the affirmative, the entire hopper will be cleared, regardless of the number of decks (text files) remaining in it.
+When the reader is in a not-ready condition (the **STOP** lamp is lit), clicking anywhere in the progress bar will display a dialog box asking if you want to empty the input hopper. If you reply in the affirmative, the entire hopper will be cleared, regardless of the number of decks (text files) remaining unread.
 
-The area below the progress bar displays the last two cards that have been read, with the last card on the bottom.
+The area below the progress bar displays the last two cards that have been read onto the buffer drum, with the last card on the bottom.
 
 
 ## Cardatron Output Unit for Line Printer
@@ -111,7 +109,7 @@ The **FS**_n_ lamps indicate the binary code for the currently-selected format.
 
 The **GREENBAR** checkbox controls whether the output area is formatted with greenbar shading, similar to that traditionally pre-printed on the pin-feed paper used with line printers. You can tick or untick this box at any time, even while the printer is operating.
 
-The **ALGOL GLYPHS** checkbox for the Output Unit controls which set of ANSI characters the emulator uses when outputting the internal 220 codes corresponding to the four characters discussed below. If the box is unticked, the commercial character set is used; if the box is ticked, the FORTRAN (scientific) set is used. This setting also can be changed at any time, even while the printer is operating.
+The **ALGOL GLYPHS** checkbox for the Output Unit controls which set of ASCII characters the emulator uses when outputting the internal 220 codes corresponding to the four characters discussed below. If the box is unticked, the commercial character set is used; if the box is ticked, the FORTRAN (scientific) set is used. This setting also can be changed at any time, even while the printer is operating.
 
 The IBM 407 print wheels had 48 characters plus the space. IBM offered print wheels with different character sets, which were used for different applications. The two that were most commonly used with the Cardatron were the standard commercial set (wheel configuration A) and the FORTRAN set (wheel configuration F). Wheel configuration A had the following characters:
 
@@ -153,7 +151,7 @@ The capacity limit of the output area for a card punch is 150,000 cards.
 
 ## Output Unit Leading-Zero Suppression
 
-For Cardatron printer and punch devices, leading-zero suppression was done by means of plugboard wiring on the IBM card machine. As described in the blog post for [Knuth's Algol-58 compiler](http://datatron.blogspot.com/2015/11/knuths-algol-58-compiler.html), the behavior of zero suppression on these IBM machines worked in a non-obvious way. Pins on the IBM machine's plugboard identified columns on the output record where zero suppression was to begin. Suppression continued in the columns to the immediate right until a character was encountered that has a "numeric" punch in its card code. At that point, further zero suppression was discontinued until the next column identified for zero suppression, if any, was encountered.
+For Cardatron printer and punch devices, leading-zero suppression was done by means of plugboard wiring on the IBM card machine. As described in the Datatron 205 blog post for [Knuth's Algol-58 compiler](http://datatron.blogspot.com/2015/11/knuths-algol-58-compiler.html), the behavior of zero suppression on these IBM machines worked in a non-obvious way. Pins on the IBM machine's plugboard identified columns on the output record where zero suppression was to begin. Suppression continued in the columns to the immediate right until a character was encountered that has a "numeric" punch in its card code. At that point, further zero suppression was discontinued until the next column identified for zero suppression, if any, was encountered.
 
 The curious part of this arrangement was the definition of a numeric punch. An IBM card consisted of 80 columns and 12 rows. The top three rows (designated as 12 \[+], 11 \[-], and 0) were termed the "zone" punches. The bottom three rows (designated 1 through 9) were termed the "numeric" punches. Thus, 0 was considered to be a _zone_, not a _numeric_ punch. Many characters in the IBM card code were represented by a combination of zone and numeric punches. For example, the letter "T" is represented by a 0-4 punch and "$" by an 11-3-8 punch. If a column held a character that has a numeric punch in its card code, that character would discontinue zero suppression.
 
@@ -167,14 +165,14 @@ The center of this button will be black if no zero suppression has been configur
 
 ![Cardatron Output Device Zero-Suppression Window](images/CardatronZeroSuppressPanel.png)
 
-You simply enter a comma-delimited list of numbers that indicate the columns on the output where zero-suppression is to begin. The numbers must be entered in ascending order. Spaces and empty entries (adjacent commas or spaces between two commas) are ignored. To save the list and apply it to the device, click the **OK** button.
+You simply enter a comma-delimited list of numbers that indicate the columns on the output where zero-suppression is to begin. The numbers must be entered in ascending order. Spaces and empty entries (adjacent commas or spaces between two commas) are ignored. To save the list and apply it to the device, click the **OK** button. To disable zero suppression entirely, clear the list.
 
-The list of columns is recorded in the system configuration data and preserved across browser sessions. You can view the current list of columns on the System Configuration window, but the list can be changed only through the **SET ZS** button on the device window.
+The list of zero-suppression columns is recorded in the system configuration data and preserved across browser sessions. You can view the current list of columns on the System Configuration window, but the list can be changed only through the **SET ZS** button on the device window.
 
 
 ## Loading Object Decks
 
-One of the more common uses of a card reader on the 220 was loading program object decks into memory so a program could be executed. This section describes how to do that using the retro-220 emulator.
+One of the more common uses of a card reader on the 220 was loading program object decks into memory so that a program could be executed. This section describes how to do so using the retro-220 emulator.
 
 Standard practice was to create object decks so that they could be loaded using the hard-wired format band number 6, since this did not require any of the five programmable format bands to be loaded first. Therefore, there needs to be a "6" in some column of each card, and the typical choice is column 1.
 
@@ -194,13 +192,13 @@ The reader is now ready, but an initial CRD (60) instruction to command the read
   1. Click **CLEAR** switch on the Control Console.
   2. Enter the card reader unit number in the first (left-most) digit of the C register. Typically this will be unit 1.
   3. Enter the digits "60" in the operation code field of the C register.
-  4. If the deck requires a load address, enter it in the low-order (right-most) digits of the C register. Most decks are self-locating, so the value in the address field is not relevant.
+  4. If the deck requires a load address, enter it in the low-order (right-most) digits of the C register. Most decks are self-locating, so for those the value in the address field is not relevant.
   5. Click the **EXECUTE** lamp on the Control Console so that it is lit.
   6. Click the **START** switch on the Control Console to start the load.
 
 Depending on how the load deck is constructed, it may be possible to place a data deck for the program in the reader after the load deck so that the data will be available immediately to the program. The two conditions that may permit this are:
 
   * Format of the data cards must be sensed from the same column as the Input Unit used to load the program.
-  * If the program must load one or more input format bands (typically the case), those bands must be loaded before the card reader is able to read the first data card. One way this can be done is to have the last card of the load deck put the reader in reload-lockout to prevent the first card in the data deck from being read automatically by the Input Unit. The initialization code in the program could then load the format band(s) in the Input Unit, maintaining reload-lockout until the CRF (62) instruction for the last band to be loaded. The last (or only) CRF releases reload-lockout, allowing the first card to be read asynchronously by the Input Unit with the appropriate format band now correctly loaded.
+  * If the program must load one or more input format bands (typically the case), those bands must be loaded before the card reader is able to read the first data card. One way this can be done is to have the last card of the load deck put the reader in Reload Lockout to prevent the first card in the data deck from being read automatically by the Input Unit. The initialization code in the program could then load the format band(s) in the Input Unit, maintaining Reload Lockout until the CRF (62) instruction for the last band to be loaded. The last (or only) CRF releases reload-lockout, allowing the first card to be read asynchronously by the Input Unit with the appropriate format band now correctly loaded.
 
 If either of these conditions cannot be met, then the load deck should be loaded and read separately. Once the reader is empty and the program has loaded its input format band(s), the data deck can then be loaded into the reader.

@@ -1,7 +1,7 @@
 # Getting Started With the retro-220 Emulator
 
 
-The retro-220 emulator is an implementation of the Burroughs 220 computer system. The 220 was a late-1950s vacuum tube, decimal, core-memory system. This page describes how to set up the emulator.
+The retro-220 emulator is an implementation of the Burroughs 220 computer system. The 220 was a late-1950s, vacuum tube, decimal, core-memory system. This page describes how to set up the emulator.
 
 The emulator runs in a standard graphical web browser. It is written entirely in Javascript, with HTML and CSS used to define the user interface. The emulator opens a series of browser windows that display and model the consoles and input/output peripheral devices for the system. You operate and interact with the emulated 220 through these windows. The intent is that you work with the emulator in much the same way you would have with a real 220.
 
@@ -32,7 +32,7 @@ The emulator has been tested and works in Mozilla Firefox (version 21 and above)
 
 Note that the windows the emulator opens are considered by most browsers to be "pop-ups." Most browsers are configured by default to inhibit pop-up windows from opening, but allow you to override this for specific web sites. Thus, you will need to disable pop-up blocking for the site from which you run the emulator.
 
-You will need a reasonably powerful workstation for the browser. Emulation of the 220 instructions requires almost nothing, but update of the panels and I/O device windows can be very graphics-intensive, and requires a fair amount of horsepower. Any standard PC manufactured since 2010 should be adequate. It also helps to have a good-sized display, as the Control Console panel window is rather large.
+You will need a reasonably powerful workstation for the browser. Emulation of the 220 instructions requires almost nothing, but update of the panels and I/O device windows can be very graphics-intensive, and requires a fair amount of horsepower. Any standard PC manufactured since 2010 should be adequate. It also helps to have a good-sized display, as the Control Console window is rather large.
 
 ## The Web Server
 
@@ -114,9 +114,9 @@ Since the retro-220 emulator user interface is designed to mimic the consoles an
 Emulator operation and some background on the 220 system are also described in the following article on Tom Sawyer's 205 and 220 blog:
 
   * [Introducing the Burroughs 220](http://datatron.blogspot.com/2018/02/introducing-burroughs-220.html).
+  * [Introducing the retro-220 Emulator](http://datatron.blogspot.com/2018/06/introducing-retro-220-emulator.html) gives background on development of the emulator. It also describes how to use the Control Consoles and peripheral input/outut devices.
 
 <!--
-  * [Introducing the 205 Emulator](http://datatron.blogspot.com/2015/01/introducing-retro-205-emulator.html) gives background on development of the emulator. It also describes how to use the consoles and the paper-tape and Flexowriter devices.
   * [Using the retro-205 Cardatron](http://datatron.blogspot.com/2015/03/using-retro-205-cardatron.html) describes the interface for punched-card equipment.
   * [Magnetic Tape for the retro-205 Emulator](http://datatron.blogspot.com/2015/08/magnetic-tape-for-retro-205-emulator.html) describes the implementation of reel-to-reel tape drives for the emulator.
   * [Emulator Version 1.00 and the DataFile](http://datatron.blogspot.com/2017/04/emulator-version-100-and-datafile.html) describes another magnetic tape device, the DataFile.
@@ -162,5 +162,5 @@ The general steps to set up the emulator files are:
   1. Place the files in the directory on your server's file system to which the virtual directory is mapped. You will need the files from at least the **`emulator/`** and **`webUI/`** directories. Those directories must reside at the root of the virtual directory.
   1. If you choose to use the **`webSite/`** files, that directory and the `index.html` file must also be at the root of the virtual directory.
   1. To support the web fonts used by the emulator and hosting site, you may need to create a MIME-type mapping in the web server configuration for at least one of the following file extensions:
-    * `.woff` to `application/font-woff`
-    * `.ttf` to `application/font-sfnt`
+     * `.woff` to `application/font-woff`
+     * `.ttf` to `application/font-sfnt`

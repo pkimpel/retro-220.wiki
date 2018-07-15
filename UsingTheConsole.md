@@ -48,13 +48,13 @@ The third row on the main panel has a series of indicator lamps that show the st
 
 The left-most group consists of red lamps that indicate alarm or error conditions:
 
-  * **DIGIT CHECK** -- This lamp lights and the Processor halts if any register in the system has a digit representing a "forbidden combination" of bit values. This condition inhibits the Processor from running. The lamp will be automatically extinguished and the alarm cleared when the forbidden combination is eliminated.
+  * **DIGIT CHECK** -- This lamp lights and the Processor halts if any register in the system has a digit representing a "forbidden combination" of bit values. This condition inhibits the Processor from running. The lamp will automatically be extinguished and the alarm cleared when the forbidden combination is eliminated.
   * **PROGRAM CHECK** -- This lamp lights and the Processor halts when it attempts to execute an instruction with an invalid operation code, or in some cases, invalid variant digits in the instruction. Clicking the lamp clears the alarm.
   * **STORAGE** -- This lamp lights and the Processor halts when the Processor attempts to access a non-existent memory address. Clicking the lamp clears the alarm.
   * **MAGNETIC TAPE** -- This lamp lights and the Processor halts in response to an error detected in the magnetic tape subsystem. After the error condition has been cleared in the tape subsystem, clicking this lamp clears the alarm.
   * **CARDATRON** -- This lamp lights and the Processor halts in response to an error detected in the Cardatron punched-card subsystem. Clicking the lamp clears the alarm.
   * **PAPER TAPE** -- This lamp lights and the Processor halts when it attempts to use a paper tape unit that is not ready or the unit reads a tape with an improper word format. Clicking the lamp clears the alarm.
-  * **HIGH SPEED PRINTER** -- This lamp lights and the Processor halts when an error occurs in the high-speed printer. Clicking the lamp clears the alarm.
+  * **HIGH SPEED PRINTER** -- This lamp lights and the Processor halts when an error occurs in the high-speed drum printer. Clicking the lamp clears the alarm.
   * **SYSTEM** -- On a real 220, this lamp lights when the Processor, Memory Control, or Magnetic Tape Control are powered off or are operating in test mode. The emulator does not presently implement this lamp.
   * **COMPUTER** -- This lamp lights after the emulator initializes. On a real 220, this lamp would light after the system was powered up or if one of the test switches on the two maintenance panels were not in a normal operating position. That latter condition is not presently supported by the emulator. You must click the **CLEAR** switch discussed below to clear this condition.
 
@@ -68,7 +68,7 @@ The right-most group in this row shows a number of status indicators, which also
 
   * **OVERFLOW** -- This lamp lights when the Processor's Overflow flop-flop is set. That flip-flop is set when arithmetic overflow has occurred. It is extinguished by the Branch on Overflow (BOF, 31) instruction. Clicking this lamp will toggle the state of the Overflow flip-flop.
   * **REPEAT** -- This lamp lights when the Processor's Repeat flip-flop is set. That flip-flop is set by the Decrease Field Location (DFL, 27) and Decrease Field Location, Load B (DLB, 28) instructions. It is used by the Branch Repeat (BRP, 32) instruction. Clicking this lamp will toggle the state of the Repeat flip-flop.
-  * **LOW**, **EQUAL**, **HIGH** -- These three toggles reflect the state of comparison flip-flops in the Processor. They are set by the Compare Field A (CFA, 18 variant 0) and Compare Field R (CFR, 18 variant 1) instructions. They are used by the four Branch Comparison (34, 35) instructions. Clicking one of these lamps will toggle that state of the comparison flip-flops.
+  * **LOW**, **EQUAL**, **HIGH** -- These three toggles reflect the state of comparison flip-flops in the Processor. They are set by the Compare Field A (CFA, 18 variant 0) and Compare Field R (CFR, 18 variant 1) instructions. They are used by the four Branch Comparison (BCH/BCL 34, BCE/BCU 35) instructions. Clicking one of these lamps will toggle that state of the comparison flip-flops.
 
 
 ## Console Switches
@@ -80,7 +80,7 @@ The left-most group in this row contains the 10 Program Control Switches. These 
 The center group in this row contains the main operation switches for the system. These are all momentary-contact switches. When you click one of these, it will drop down briefly, then return to the up position.
 
   * **STOP** -- Clicking this switch will stop the Processor at the end of the current instruction's Execute Phase. If the Processor is not running, this switch has no effect.
-  * **RUN** -- Clicking this switch will start the Processor using the current value of the P and C registers in the phase indicated by the **FETCH** and **EXECUTE** lamps. If in the Execute Phase, the Processor will execute the instruction in the C register. If in the Fetch Phase, the Processor will fetch the instruction at the address in the P register and then execute it. Automatic execution will then continue from that point. If the Processor is currently running, this switch has no effect.
+  * **RUN** -- Clicking this switch will start the Processor using the current value of the P and C registers, in the phase indicated by the **FETCH** and **EXECUTE** lamps. If in the Execute Phase, the Processor will execute the instruction in the C register. If in the Fetch Phase, the Processor will fetch the instruction at the address in the P register and then execute it. Automatic execution will then continue from that point. If the Processor is currently running, this switch has no effect.
   * **STEP** -- If the Processor is currently stopped, clicking this switch will cause it to execute the next Fetch or Execute Phase, as indicated by the corresponding lamps, and then stop. This switch is most often used to single-step a program while debugging. If the Processor is currently running, this switch has no effect.
   * **CLEAR** -- Clicking this switch will clear the Processor. If the Processor is currently running, it will stop immediately. Any input-output operation in process will terminate. All registers and internal flip-flops will be reset to zero. The Processor will be in the Fetch Phase and the **FETCH** lamp will be lit.
 
@@ -95,7 +95,7 @@ The right-most group in this row contains switches used primarily for debugging.
     1. If the Processor is running, it is halted. If an input/output operation is in progress, it is terminated.
     1. The Processor then stores the contents of the P register into the low-order four (/04) digits of the word in memory at location 0000. It also stores the low-order four digits of the C register into the next higher-order four (/64) digits of that word.
     1. After the word at memory address 0000 has been stored, the Processor branches to location 0001 and begins automatic execution.
-  * **TCU CLEAR** -- Clicking this momentary switch clears the Magnetic Tape Control Unit and allows it to restart operation after a Magnetic Tape Subsystem error halt. It has the same effect as clicking the **CLEAR** switch on the Magnetic Tape Control Unit.
+  * **TCU CLEAR** -- Clicking this momentary switch clears the Magnetic Tape Control Unit and allows it to restart an operation after a Magnetic Tape Subsystem error halt. It has the same effect as clicking the **CLEAR** switch on the Magnetic Tape Control Unit.
 
 
 ## Interval Timer
@@ -105,7 +105,22 @@ The 220 had a mechanical timer that ran whenever the blue **RUN** lamp was lit. 
 
 ## Power Off Button
 
-To the right of the interval timer is a red button labeled **POWER OFF**. This button was actually part of the left-hand maintenance panel, which is not presently implemented. In the emulator, _double-clicking_ this button will stop the emulator, close the Control Console all of the peripheral device windows, leaving only the emulator home page open. This button may be activated at any time, even while the Processor is running.
+To the right of the interval timer is a red button labeled **POWER OFF**. This button was actually part of the left-hand maintenance panel, which is not presently implemented. In the emulator, _double-clicking_ this button will stop the emulator, close the Control Console and all of the peripheral device windows, leaving open only the emulator home page. This button may be activated at any time, even while the Processor is running.
+
+
+## Operational Statistics
+
+To the left of the interval timer are four numbers that report statistics on the operation of the emulator. If you hover your cursor over these, a tool-tip will pop up to describe each one. The statistics are:
+
+  * `n.nn=D` The current average throttling delay deviation in milliseconds. The processor periodically compares its internal emulation clock with real time and introduces a short delay to allow real time to catch up with emulated time. This statistic reports the average deviation between the processor's requested delays and the delays actually achieved. It should normally vary between plus and minus four milliseconds, but occasional spikes due to background browser overhead may occur.
+  * `n.nn%S` Slack time -- the average percentage of time the emulated processor is idle due to I/O or the throttling described above. This is a measure of how well the emulation is staying ahead of real time. High numbers (70+%) indicate your workstation has no trouble running the emulator at speed. Negative numbers indicate your workstation is unable to run the emulator at full speed.
+  * `n.nn=R` The average amount of real time in milliseconds that the emulated processor is running in its time slices between throttling delays. This value depends upon the relative speed of your workstation and the browser you are using, but typically is less than 0.05 (i.e., 50 microseconds per slice).
+  * `nn,nnn=I` Total number of instructions executed by the emulated processor. The 220 should be able to execute 500-3000 instructions per second, depending on the mix of instructions being executed. It may be lower for heavy floating-point calculations, and much lower if a lot of I/O is occurring. This counter is set to zero along with the run timer when the black **ZERO TIMER** button is clicked.
+
+
+## Memory Dump Feature
+
+The retro-220 emulator supports a diagnostic feature on the Console. If you click the circular "B" logo at the top of the panel (affectionately known within Burroughs as "the Meatball"), the emulator will open a temporary window on your screen and populate it with the processor's current register settings and a dump of all of memory. From this window you can view the dump, or copy/save the text to another program or a file. You can generate these dumps as often as you like, even while the system is running. Each dump will open in a separate temporary window. When you are finished with a dump, simply close its window.
 
 
 ## Decimal Keyboard
@@ -118,9 +133,9 @@ The keyboard window is not displayed by default. When the Processor is halted, y
 
 You can operate the keyboard in two ways. First, you can simply click on the keys. Second, when the keyboard window has the focus, you can press corresponding keys on your workstation keyboard, as explained below.
 
-Activating the decimal keys `0`-`9` on the keyboard (or the corresponding keys on your workstation keyboard) enters digits into the D register. Each digit enters the low-order position of that register, shifting any existing digits to the left. Any non-zero digit in the high-order (sign) position of the register is shifted off and lost. If you make a mistake entering digits, you can either clear the D register using its large white right-hand button, or you can simply continue entering digits (possibly with some leading zeroes to clear out existing digits) until the correct value is in the register.
+Activating the decimal keys `0`-`9` on the keyboard window (or the corresponding keys on your workstation keyboard) enters digits into the D register. Each digit enters the low-order position of that register, shifting any existing digits to the left. The digit in the high-order (sign) position of the register is shifted off and lost. If you make a mistake entering digits, you can either clear the D register using its large white right-hand button, or you can simply continue entering digits (possibly with some leading zeroes to clear out existing digits) until the correct value is in the register.
 
-The **ADD** key ("`+`" on your workstation keyboard) is normally used with the Keyboard Add (KAD, 08) instruction. When this instruction is executed, the Processor halts and enables the keyboard. You normally enter digits at this point, and when the ADD key is clicked, the contents of the D register are added as a signed integer to the contents of the A register, and the Processor resumes execution.
+The **ADD** key ("`+`" on your workstation keyboard) is normally used with the Keyboard Add (KAD, 08) instruction. When this instruction is executed, the Processor halts and enables the keyboard. You normally enter digits at this point, and when the ADD key is clicked, the contents of the D register are added as a signed integer to the contents of the A register. The Processor then resumes execution.
 
 The **C** key ("`C`" or "`c`" on your workstation keyboard) copies the low-order 10 digits of the D register to the C register. If the sign digit in D is odd, the contents of the B register are then added to the low-order four digits of the value in the C register copied from D. This key is typically used to inject an instruction manually into the C register.
 
@@ -140,13 +155,13 @@ The preceding introduction should give you enough information to load the 220 em
 
 There are several 220 programs that have been written or recovered as part of this emulator effort, and are available in the [software/](https://github.com/pkimpel/retro-220/tree/master/software) directory of the emulator's GitHub repository. Instructions for loading and running these programs are in `README` files in those directories, as well as in separate wiki pages and posts on [Tom Sawyer's 205 and 220 Blog](https://datatron.blogspot.com).
 
-Just to give the emulator something to do out of the box (i.e., make pretty patterns in the Console lamps), the emulated memory is pre-loaded a few small demo programs. The starting address for each of these programs is:
+Just to give the emulator something to do out of the box, the emulated memory is pre-loaded with a few small demo programs. You can only be sure these programs are available immediately after initializing the emulator, as they will likely be overwritten by any other program you load into the emulator. The starting address for each of these pre-loaded programs is:
 
-  * 0080 -- a simple counter program that increments the A register as fast as possible. Each iteration should take 0.310ms, or about 3226 iterations/s.
-  * 0090 -- the classic Hello World program, which with default Console unit designations will write to the SPO, and then halt.
-  * 0100 -- a program that computes square roots using integer arithmetic, printing the argument and root values to the SPO. This program uses the decimal-point insertion feature of the SPO.
-  * 0200 -- the same square root program as at 0100 modified to use floating point arithmetic. Floating point numbers are represented as _seemmmmmmmm_, where _s_ is the sign digit, _ee_ is the exponent biased by 50, and _mmmmmmmm_ is the eight-digit mantissa with the decimal point to the left of the first digit. The number 2.23602 (or 0.223602E+01) is therefore represented in the 220 as +5122360200. The program also uses the decimal-point insertion feature, so this value will print on the SPO as 51.2360200.
-  * 0300 -- a program that prints the first 800 digits of Pi, adapted from a C program by Dik Winter of CWI in Amsterdam. The results are printed on the SPO in four-digit groups. It takes about 25 seconds for the first group to print. The remaining groups will come out progressively faster. The program takes about 40 minutes to run to completion. The B register counts down as a group is generated; a four-digit group will print when B reaches zero.
+  * `0080` -- a simple counter program that increments the A register as fast as possible. Each iteration should take 0.310ms, or about 3226 iterations/s.
+  * `0090` -- the classic Hello World program, which with default Console unit designations will write to the SPO, and then halt.
+  * `0100` -- a program that computes square roots using integer arithmetic, printing the argument and root values to the SPO. This program uses the decimal-point insertion feature of the SPO.
+  * `0200` -- the same square root program as at 0100 modified to use floating point arithmetic. Floating point numbers are represented as _seemmmmmmmm_, where _s_ is the sign digit, _ee_ is the exponent biased by 50, and _mmmmmmmm_ is the eight-digit mantissa with the decimal point to the left of the first digit. The number 2.23602 (or 0.223602E+01) is therefore represented in the 220 as +5122360200. The program also uses the decimal-point insertion feature, so this value will print on the SPO as 51.2360200.
+  * `0300` -- a program that prints the first 800 digits of Pi, adapted from a C program by Dik Winter of CWI in Amsterdam. The results are printed on the SPO in four-digit groups. It takes about 25 seconds for the first group to print. The remaining groups will come out progressively faster. The program takes about 40 minutes to run to completion. The B register counts down as a group is generated; a four-digit group will print when B reaches zero.
 
 There are two methods you can use to run these programs from the Control Console.
 
@@ -172,4 +187,4 @@ Method 2: Using the Console Keyboard.
 
 The programs at locations 0080, 0100, and 0200 will run continuously until they are halted by clicking the **STOP** or **CLEAR** switches. The programs at 0090 and 0300 will run to completion and then halt. The **RUN** lamp will extinguish. These programs can be stopped prematurely if you wish.
 
-You can also single-step the programs to see individual instructions execute if you wish. Simply click the **STEP** switch on the Console or they keyboard. The Processor must be halted (**RUN** lamp is off) for either switch to be active. Note that it takes two steps to execute one instruction -- one step for the Fetch Phase and one for the Execute Phase. The **FETCH** and **EXECUTE** lamps indicate which phase will be performed next when **STEP** is clicked.
+You can also single-step the programs to see individual instructions execute. Simply click the **STEP** switch on the Console or they keyboard. The Processor must be halted (**RUN** lamp is off) for the **STEP** switch to be active. Note that it takes two steps to execute one instruction -- one step for the Fetch Phase and one for the Execute Phase. The **FETCH** and **EXECUTE** lamps indicate which phase will be performed next when **STEP** is clicked.

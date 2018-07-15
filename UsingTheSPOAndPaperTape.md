@@ -7,7 +7,7 @@ See Section 2 in the _[Handbook of Operating Procedures for the Burroughs 220](h
 
 ## 220 SPO and Teletype Units
 
-The SPO and teletype printers were standard Model 28 RO (receive-only) devices manufactured by the Teletype Corporation. The printer was encased in a cabinet containing a small control panel, and as an option, a paper tape reader that could be used for off-line printing of tapes.
+The SPO and teletype printers were standard Model 28 RO (receive-only) devices manufactured by the Teletype Corporation. The printer was encased in a cabinet containing a small control panel, and as an option, a paper tape reader that could be used for off-line printing of tapes. The emulator does not model that off-line paper tape reader.
 
 The SPO and teletype printers were physically identical and could be substituted for each other. Switches on the control panel designated the type of device and its address.
 
@@ -31,9 +31,11 @@ Clicking the **Open Panel** button opens the printer's control panel.
 
 ![220 SPO and Teletype Control Panel](images/SPO-Teletype-Control-Panel.png)
 
-The panel overlays the paper area, but is within the printer's window. If you have resized the window, portions of the panel may be hidden. Simply resize the window larger to view the entire panel.  At the top of the panel is a button labeled **Close Panel**. Clicking this will close the control panel and expose the paper area again.
+The panel overlays the paper area, but is within the printer's window. If you have resized the window, portions of the panel may be hidden. Simply resize the window larger to view the entire panel.  At the top of the panel is a button labeled **Close Panel**. Clicking this will close the control panel and reveal the paper area again.
 
-The emulator saves and restores all settings on this panel across emulator restarts. The first row of controls on the panel consist of knobs, toggle switches, and text boxes:
+The emulator saves and restores all settings on this panel across emulator restarts.
+
+The first row of controls on the panel consist of knobs, toggle switches, and text boxes:
 
   * **REMOTE/LOCAL** -- this knob controls whether the printer is on line or off line. When set to **LOCAL**, the printer will not respond to instructions from the Processor. Attempting to address an off-line device will halt the system and turn on the Paper Tape alarm on the system's Control Console.
   * **ZERO SUPPRESS** -- when this switch is in the down (**NORMAL**) position, leading zeroes in numeric words are printed. When the switch is in the up position, leading zeroes are translated to spaces.
@@ -47,13 +49,13 @@ The emulator saves and restores all settings on this panel across emulator resta
 
 The second row of controls on the panel consists of toggle switches.
 
-The **SPEED** switch is an artifact of the emulator and was not present on a real 220. Burroughs developed an early high-speed, electrostatic printer known as the "Whippet." This printer could be substituted for a Model 28 teletype printer. With this switch in the up position, the emulator models the Whippet and outputs at 5000 characters/second. With the switch in the down position, the printer outputs at the standard teletype speed of 10 characters/second.
+  * **SPEED** -- this switch is an artifact of the emulator and was not present on a real 220. Burroughs developed an early high-speed, electrostatic printer known as the "Whippet." This printer could be substituted for a Model 28 teletype printer. With this switch in the up position, the emulator models the Whippet and outputs at 1000 characters/second with a paper-motion delay of 75ms between lines. With the switch in the down position, the printer outputs at the standard teletype speed of 10 characters/second.
 
-The remaining switches, labeled **SPO**, **1**, **2**,... **0**, designate the unit address(es) to which the printer will respond. Note than an individual printer can be configured to respond to more than one address.
+  * **SPO**, **1**, **2**,... **0** -- these switches designate the unit address(es) to which the printer will respond. Note than an individual printer can be configured to respond to more than one address.
 
-The console printers and paper-tape punches were connected to the system by means of a daisy-chain arrangement, and shared the same set of unit numbers. The unit numbers were specified in the SPO and paper-tape output instructions. When the Processor sent data to one of these devices, the first device in the daisy-chain that was configured to respond to the unit number (i.e., the device cabled closest to the system) output the data. Any other devices further down the chain did not receive the data. This allowed the devices to be reconfigured easily to match the unit numbers used by a given program, and also allowed them to be substituted for each other. A teletype printer could be substituted for a paper-tape punch and vice versa. A paper-tape punch could even be used as the SPO, although this was not typically done.
+The console printers and paper-tape punches shared the same set of unit numbers, and were connected to the system by means of a daisy-chain arrangement. The unit numbers were specified in the SPO and paper-tape output instructions. When the Processor sent data to one of these devices, the first device in the daisy-chain that was configured to respond to the unit number (i.e., the device cabled closest to the system) output the data. Any other devices further down the chain did not receive the data. This allowed the devices to be reconfigured easily to match the unit numbers used by a given program, and also allowed them to be substituted for each other. A teletype printer could be substituted for a paper-tape punch and vice versa. A paper-tape punch could even be used as the SPO, although this was not typically done.
 
-Therefore, the 11 switches on the second row of the printer control panel select the unit numbers to which this printer will respond. "SPO" is not actually a unit number, as the SPO was addressed by a separate instruction, but the effect is much the same. Unit number 0 is also known as number 10. If a printer is not configured to respond to any unit numbers, then it is effectively off line.
+Therefore, the 11 switches on the second row of the printer control panel select the unit numbers to which this printer will respond. "SPO" is not actually a unit number, as the SPO was addressed by a separate instruction, but the effect is much the same. Unit number 0 is also known as number 10. If a printer is not configured to respond to any unit number, then it is effectively off line.
 
 
 ## Paper Tape Reader Units
@@ -92,7 +94,7 @@ The 220 supported tapes with both numeric and alphanumeric encoding. The sign di
 
 Therefore, numeric and alphanumeric data must be represented differently in the text file representing a paper tape. Numeric words should consist of exactly 11 digits with the sign digit in the leading position. Spaces are interpreted as zeroes; all other non-decimal characters are illegal and will cause the system to halt with a Paper Tape Alarm.
 
-Alphanumeric words must begin with the digit 2 and should be followed by exactly five alphanumeric characters in the 220 paper-tape character set (see Appendix C in the _Operational Characteristics_ manual cited above). Invalid characters are translated to the Error code, and stored in memory as decimal 17.
+Alphanumeric words must begin with the digit 2 and should be followed by five alphanumeric characters in the 220 paper-tape character set (see Appendix C in the _Operational Characteristics_ manual cited above). If fewer than five characters follow the digit 2, the reader will pad the word to a length of five with spaces on the right. Invalid characters are translated to the Error code, and stored in memory as decimal 17.
 
 A tape image file with mixed numeric and alphanumeric words looks like this:
 
