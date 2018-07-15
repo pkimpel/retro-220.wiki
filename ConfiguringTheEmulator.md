@@ -57,7 +57,7 @@ The only global system property at present is Memory Size. Using this pull-down 
 
 The 220 could support up to ten paper-tape readers, each operating at a switch-selectable speed of 500 or 1,000 characters per second. The readers were photoelectric. They used 7/8-inch (22mm) tape and a seven-level code compatible with the IBM 046 Tape to Card Converter.
 
-Each physical reader was assigned a unit number using a rotary switch in its cabinet. The readers were connected to the system in a daisy-chain arrangement. When the system issued a command to read from paper tape, the unit closest to the system in the chain with a matching unit number responded to the command. The remaining units did not react to command.
+Each physical reader was assigned a unit number using a rotary switch in its cabinet. The readers were connected to the system in a daisy-chain arrangement. When the system issued a command to read from paper tape, the unit closest to the system in the chain with a matching unit number responded to the command. The remaining units did not react to that command.
 
 Although the physical readers could be configured to respond to only one unit number at a time, the emulator allows each reader to respond to multiple unit numbers.
 
@@ -65,7 +65,7 @@ To configure a paper-tape reader for use with the system, change its **Type** fr
 
 The unit number can also be set on the control panel for the reader, but doing so will allow the reader to respond only to that unit number. Selecting multiple unit numbers is not possible from the reader's panel.
 
-The speed at which the paper-tape reader operates is set by a switch on each reader's panel. The setting of this switch is persisted in configuration and restored across emulator restarts.
+The speed at which the paper-tape reader operates is set by a switch on each reader's panel. The setting of this switch is persisted in the configuration and restored across emulator restarts.
 
 Note that if a 220 program attempts to address a unit number for which no reader has been configured to respond, the system will halt with a Paper Tape Check alarm.
 
@@ -96,7 +96,7 @@ The Cardatron supports card readers for input, plus card punches and tabulators 
 The System Configuration window uses the same convention. For each slot, you can choose a card reader, card punch, or line printer, or you can leave the slot unused. To the right of the unit selection lists are two sets of checkboxes, which apply only to output units:
 
   * If **ALGOL GLYPHS** is ticked, the `&#%¤` characters will print as `+=()` respectively. If this box is unticked, those characters will print as is. This option can be changed on the device window.
-  * If **GREENBAR** is ticked, output to a line printer device will be grouped in lines of three, with the background color for each group alternating between green and white, simulating the appearance of the pin-feed paper stock typically used with such devices. This option can also be changed on the device window, but is ignored by card punch devices.
+  * If **GREENBAR** is ticked, output to a line printer device will be grouped in lines of three, with the background color for each group alternating between green and white, simulating the appearance of the pin-feed paper stock typically used with such devices. This option can also be changed on the device window, and is ignored by card punch devices.
 
 Card reader device windows have pull-down lists to specify how their format band is to be selected and the card column from which the band number is to be sensed. These cannot be set on the configuration window, but their setting is recorded in the configuration data and persisted across emulator sessions.
 
