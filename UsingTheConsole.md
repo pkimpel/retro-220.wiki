@@ -110,7 +110,11 @@ To the right of the interval timer is a red button labeled **POWER OFF**. This b
 
 ## Operational Statistics
 
-To the left of the interval timer are four numbers that report statistics on the operation of the emulator. If you hover your cursor over these, a tool-tip will pop up to describe each one. The statistics are:
+To the left of the interval timer are four numbers that report statistics on the operation of the emulator. If you hover your cursor over these, a tool-tip will pop up to describe each one.
+
+![220 Supervisory Panel](images/ConsoleStatistics.png)
+
+The statistics are:
 
   * `n.nn=D` The current average throttling delay deviation in milliseconds. The processor periodically compares its internal emulation clock with real time and introduces a short delay to allow real time to catch up with emulated time. This statistic reports the average deviation between the processor's requested delays and the delays actually achieved. It should normally vary between plus and minus four milliseconds, but occasional spikes due to background browser overhead may occur.
   * `n.nn%S` Slack time -- the average percentage of time the emulated processor is idle due to I/O or the throttling described above. This is a measure of how well the emulation is staying ahead of real time. High numbers (70+%) indicate your workstation has no trouble running the emulator at speed. Negative numbers indicate your workstation is unable to run the emulator at full speed.

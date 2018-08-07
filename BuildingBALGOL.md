@@ -77,13 +77,13 @@ The following procedure assumes a retro-220 emulator configuration with the foll
 
 You may wish to download the entire [[directory of BALGOL files|https://github.com/pkimpel/retro-220/blob/master/software/BALGOL/]] from the repository to your workstation so that the files cited in the following steps can be accessed more conveniently.
 
-**Step 1.** Assemble the BALGOL-Generator program using [GEN-Assembler](https://github.com/pkimpel/retro-220/blob/master/software/tools/GEN-Assembler.html) with an Output Mode of "Object Tape." Pre-load the [BALGOL-Generator/BALGOL-Generator-PoolSet.js](https://github.com/pkimpel/retro-220/blob/master/software/BALGOL/BALGOL-Generator/BALGOL-Generator-PoolSet.js) pool file before loading the [BALGOL-Generator/BALGOL-Generator.card](https://github.com/pkimpel/retro-220/blob/master/software/BALGOL/BALGOL-Generator/BALGOL-Generator.card) file into the assembler. Save the resulting tape image file as [BALGOL-Generator/BALGOL-Generator-Object.tape](https://github.com/pkimpel/retro-220/blob/master/software/BALGOL/BALGOL-Generator/BALGOL-Generator-Object.tape). Copy and save the assembly listing if you wish.
+**Step 1.** Assemble the BALGOL-Generator program using [GEN-Assembler](http://www.phkimpel.us/Burroughs-220/software/tools/GEN-Assembler.html) with an Output Mode of "Object Tape." Pre-load the [BALGOL-Generator/BALGOL-Generator-PoolSet.js](https://github.com/pkimpel/retro-220/blob/master/software/BALGOL/BALGOL-Generator/BALGOL-Generator-PoolSet.js) pool file before loading the [BALGOL-Generator/BALGOL-Generator.card](https://github.com/pkimpel/retro-220/blob/master/software/BALGOL/BALGOL-Generator/BALGOL-Generator.card) file into the assembler. Save the resulting tape image file as [BALGOL-Generator/BALGOL-Generator-Object.tape](https://github.com/pkimpel/retro-220/blob/master/software/BALGOL/BALGOL-Generator/BALGOL-Generator-Object.tape). Copy and save the assembly listing if you wish.
 
-**Step 2.** Assemble the BALGOL-Main program using [BAC-Assembler](https://github.com/pkimpel/retro-220/blob/master/software/tools/BAC-Assembler.html) with an Output Mode of "Object Tape." Pre-load the [BALGOL-Main/BALGOL-Main-PoolSet.js pool](https://github.com/pkimpel/retro-220/blob/master/software/BALGOL/BALGOL-Main/BALGOL-Main-PoolSet.js) file before loading the [BALGOL-Main/BALGOL-Main.card](https://github.com/pkimpel/retro-220/blob/master/software/BALGOL/BALGOL-Main/BALGOL-Main.card) file into the assembler. Save the resulting tape image file as [BALGOL-Main/BALGOL-Main-Object.tape](https://github.com/pkimpel/retro-220/blob/master/software/BALGOL/BALGOL-Main/BALGOL-Main-Object.tape). Copy and save the assembly listing if you wish.
+**Step 2.** Assemble the BALGOL-Main program using [BAC-Assembler](http://www.phkimpel.us/Burroughs-220/software/tools/BAC-Assembler.html) with an Output Mode of "Object Tape." Pre-load the [BALGOL-Main/BALGOL-Main-PoolSet.js pool](https://github.com/pkimpel/retro-220/blob/master/software/BALGOL/BALGOL-Main/BALGOL-Main-PoolSet.js) file before loading the [BALGOL-Main/BALGOL-Main.card](https://github.com/pkimpel/retro-220/blob/master/software/BALGOL/BALGOL-Main/BALGOL-Main.card) file into the assembler. Save the resulting tape image file as [BALGOL-Main/BALGOL-Main-Object.tape](https://github.com/pkimpel/retro-220/blob/master/software/BALGOL/BALGOL-Main/BALGOL-Main-Object.tape). Copy and save the assembly listing if you wish.
 
-**Step 3.** Assemble the BALGOL-Overlay program using [BAC-Assembler](https://github.com/pkimpel/retro-220/blob/master/software/tools/BAC-Assembler.html) with an Output Mode of "Object Tape." Pre-load the [BALGOL-Overlay/BALGOL-Overlay-PoolSet.js](https://github.com/pkimpel/retro-220/blob/master/software/BALGOL/BALGOL-Overlay/BALGOL-Overlay-PoolSet.js) pool file before loading the [BALGOL-Overlay.card](https://github.com/pkimpel/retro-220/blob/master/software/BALGOL/BALGOL-Overlay/BALGOL-Overlay.card) file into the assembler. Save the resulting tape image file as [BALGOL-Overlay/BALGOL-Overlay-Object.tape](https://github.com/pkimpel/retro-220/blob/master/software/BALGOL/BALGOL-Overlay/BALGOL-Overlay-Object.tape). Copy and save the assembly listing if you wish.
+**Step 3.** Assemble the BALGOL-Overlay program using [BAC-Assembler](http://www.phkimpel.us/Burroughs-220/software/tools/BAC-Assembler.html) with an Output Mode of "Object Tape." Pre-load the [BALGOL-Overlay/BALGOL-Overlay-PoolSet.js](https://github.com/pkimpel/retro-220/blob/master/software/BALGOL/BALGOL-Overlay/BALGOL-Overlay-PoolSet.js) pool file before loading the [BALGOL-Overlay.card](https://github.com/pkimpel/retro-220/blob/master/software/BALGOL/BALGOL-Overlay/BALGOL-Overlay.card) file into the assembler. Save the resulting tape image file as [BALGOL-Overlay/BALGOL-Overlay-Object.tape](https://github.com/pkimpel/retro-220/blob/master/software/BALGOL/BALGOL-Overlay/BALGOL-Overlay-Object.tape). Copy and save the assembly listing if you wish.
 
-**Step 4.** Assemble each of the standard library routines in the [BALGOL-Library/](https://github.com/pkimpel/retro-220/tree/master/software/BALGOL/BALGOL-Library) directory using [BAC-Assembler](https://github.com/pkimpel/retro-220/blob/master/software/tools/BAC-Assembler.html) with an Output Mode of "BALGOL ML Deck." Save the punched card output for each routine as XXXXX-Object.card, where XXXXX is the routine name.
+**Step 4.** Assemble each of the standard library routines in the [BALGOL-Library/](https://github.com/pkimpel/retro-220/tree/master/software/BALGOL/BALGOL-Library) directory using [BAC-Assembler](http://www.phkimpel.us/Burroughs-220/software/tools/BAC-Assembler.html) with an Output Mode of "BALGOL ML Deck." Save the punched card output for each routine as XXXXX-Object.card, where XXXXX is the routine name.
 
 **Step 5.** Open [BAC-220-Generator-Bootstrap.card](https://github.com/pkimpel/retro-220/blob/master/software/BALGOL/BAC-220-Generator-Bootstrap.card) in a text editor. In the following, "format-6 card" refers to a card image with a "6" in column 1. For each library routine just assembled:
 
@@ -95,7 +95,7 @@ The code deleted from each library routine should have consisted of a series of 
 
 Note that the object deck for the ERROR routine (ERROR-Object.card) requires an additional manual adjustment after it has been assembled and inserted into the Bootstrap deck:
 
-  * Locate the instruction word 6 0037 30 0100, which should be at relative address 0035. This is a branch to the RITE subroutine.
+  * Locate the instruction word 6 0037 30 0100, which should be at relative address 0035. This is a branch to the RITE routine.
   * The /44 field of this instruction is the address of the buffer to be written, but at compile time it needs to be relocated relative to the starting physical address of the ERROR routine. Normally this would be done by setting the sign digit of the word to 7, but this word already has a sign digit of 6 to cause relocation of its /04 (address) field. Thus, an alternate method of relocating the /44 field must be used.
   * Insert a new-line in the card image in front of this instruction. It should be the last word on the sixth line of the deck. Adjust the digit in column 3 of the original line to reflect the number of words now contained on that line (should be from 6 to 5).
   * On the new line that has been created, insert the following in front of the existing text:
@@ -118,6 +118,19 @@ Note that the object deck for the ERROR routine (ERROR-Object.card) requires an 
         606|00000900042|00000000000|00000000000|00000000000|
         606|00001000048|05000000000|00000000000|00000000000|
         601|00001100054|40000990000|           |           |
+
+A similar correction must be made to the object deck for the MONIT routine (MONIT-Object.card) after it has been inserted into the Bootstrap deck.
+
+  * Locate the instruction word 6 0050 30 0200, which should be at relative address 0029. This is another branch to the RITE routine.
+  * The /44 field of this instruction needs to be relocated relative to the starting physical address of the MONIT routine, as for the ERROR routine above.
+  * Insert a new-line in the card image in front of this instruction. It should be the last word on the fifth line of the deck. Adjust the digit in column 3 of that line to reflect the number of words now contained on that line (should be from 6 to 5).
+  * On the new line that has been created, insert the following in front of the text:
+
+        60x0000yy0zzzz40000040000
+
+    where x is one plus the number of words originally on the new line (should be 2), yy is the sequence number of the line, and must be one plus the number in the corresponding columns above it (should be 06), and zzzz is the relative address of the first word on that line (should be 0029).
+
+  * Adjust the sequence numbers in columns 8-9 on all following cards for the routine so that they increase by one from the number on the preceding card.
 
 You can arrange the library routines in any order, but it is probably best to use the same order in which the routines appear in the scanned listing of the compiler and library on the Computer History Museum's web site.
 

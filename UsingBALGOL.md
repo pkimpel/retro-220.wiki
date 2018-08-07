@@ -168,7 +168,7 @@ BALGOL supports a set of diagnostic facilities for tracing program flow and dump
 For a program compiled with these facilities, diagnostic output on the line printer can be controlled at run time by additional PCS settings:
 
   * PCS 7 -- If set, the name of each label within the scope of a diagnostic declaration is listed as it is encountered in the flow of the program.
-  * PCS 8 -- If set, diagnostic output will be suppressed for "minimum monitoring", i.e., specification of a MONITOR declaration with an empty monitor list.
+  * PCS 8 -- If set, diagnostic output will be suppressed for all MONITOR declarations, including "minimum monitoring" (i.e., specification of a MONITOR declaration with an empty monitor list).
   * PCS 9 -- If set, diagnostic output will be suppressed for TRACE declarations.
   * PCS 10 (also known as PCS 0) -- If set, diagnostic output will be suppressed for MONITOR declarations.
 
@@ -324,3 +324,8 @@ This program computes the Dirichlet Problem for a bean-shaped region. It is base
 ## [Library-Test-1](https://github.com/pkimpel/retro-220/tree/master/software/BALGOL/BALGOL-Examples/Library-Test-1)
 
 This program computes sets of values for some compiler Library functions. It was written as a test of the arithmetic logic in the retro-220 emulator and of the transcription of the Library routines. It also includes results from an experimental version of the retro-220 emulator that rounds after floating addition/subtraction.
+
+
+## [Library-Test-1](https://github.com/pkimpel/retro-220/tree/master/software/BALGOL/BALGOL-Examples/Simpsons-Rule)
+
+This program to computes the integral of an arbitrary single-argument function between between two points using Simpson's Rule. This example has been adapted to BALGOL from the one at the end of the Algol-58 "Preliminary Report--International Algorithmic Language", Communications of the ACM, Volume 1, Number 12 (December 1958), pages 8-22. It also illustrates the use of the MONITOR declaration to trace variable assignments.

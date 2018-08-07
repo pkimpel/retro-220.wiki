@@ -55,7 +55,6 @@ This section describes the user interface for the Control Unit and TSU as implem
 
 ### Magnetic Tape Control Unit
 
-
 The TCU is the interface between the drives and the 220 processor and memory. It controlled all tape operations except rewind, which was handled locally by the drive. Since there was only one TCU per system, there could be only one tape operation (except rewind) active at a time.
 
 In the emulator, the TCU has a window with a number of lamps and a button.
@@ -151,7 +150,9 @@ There are three ways to load a tape image using this dialog box:
   2. To load a new tape that has been erased and formatted with blocks of a certain size, select the block size from the **Format** pull-down list and click the **OK** button. The list allows you to select block sizes from 10 to 100 words in 10-word increments. The blocks will be written to both lanes and filled with words of zeroes. If you need a tape formatted with blocks having different sizes, you will need to write a program that formats an edited tape. This capability of loading pre-formatted tape images is an artifact of the emulator and was not present on a real 220.
   3. To load an existing tape-image file, first use the file picker on the window to select the file, then click the **OK** button.
 
-A checkbox on the tape-loader dialog allows you to specify whether the tape image initially should be write-enabled or write-protected. This will set the **NOT WRITE** lamp accordingly on the TSU panel. Write protection may be changed at any time while a tape is loaded by clicking the **WRITE** or **NOT WRITE** buttons on the TSU panel. Tape images loaded from a file are by default write-protected. Newly-created edited and formatted tape images are by default write-enabled.
+The **Write Enabled** checkbox on the tape-loader dialog controls whether the tape image initially will be write-enabled or write-protected when the loader dialog is closed. This will set the **NOT WRITE** lamp accordingly on the TSU panel. Tape images loaded from a file are by default write-protected. Newly-created edited or formatted tape images are by default write-enabled. Write protection may be changed at any time while a tape is loaded by clicking the **WRITE** or **NOT WRITE** buttons on the TSU panel.
+
+The **Set Transport Power ON** checkbox on the tape-loader dialog controls whether the Transport Power (on-line status) of the drive will be **ON** or **STANDBY** when the loader dialog is closed. The default is to turn it on, saving you the trouble of clicking the **ON** button yourself, which is easy to forget to do.
 
 After a tape is loaded into the drive, the tape-loader dialog will close and a small tape-reel icon will display on the right side of the TSU panel. This icon will rotate as tape commands emulate tape motion in the drive.
 
