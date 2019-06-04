@@ -46,7 +46,7 @@ Due to the limitations of the IBM punched-card equipment, BALGOL uses a restrict
   * `%` is accepted as a substitute for `(`
   * `¤` (the lozenge) is accepted as a substitute for `)`
 
-The IBM 407 printer cold be configured with interchangeable print wheels. Two wheel sets were common:
+The IBM 407 printer could be configured with interchangeable print wheels. Two wheel sets were common:
 
   * Set A (commercial) used glyphs `& # % ¤`
   * Set F (scientific) used glyphs `+ = ( )` respectively.

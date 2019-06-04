@@ -16,4 +16,8 @@ web.config
 $RECYCLE.BIN/
 
 # Mac crap
-.DS_Store
+.DS_Store      
+
+
+/BAC-OpCodes.txt
+/UsingTheDataFile.md
