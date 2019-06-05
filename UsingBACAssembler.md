@@ -5,10 +5,10 @@ The Burroughs Algebraic Compiler for the 220 (BAC-220 or BALGOL) was composed of
 
   1. The _Generator_ program, used to customize the compiler for specific environments.
   2. The _Compiler Main_ module, which did a one-pass compilation of the BALGOL source program.
-  3. The _Compiler Overlay_ module, which linked library routines and any machine-language routines that were included with the input to the compiler. This module also generated the necessary coding to support overlays and the symbolic dump feature, if used.
+  3. The _Compiler Overlay_ module, which linked to the compiled BALGOL code any library routines and any machine-language routines that were included with the input to the compiler. This module also generated the necessary coding to support overlays and the symbolic dump feature, if used.
   4. The _library routines_ (`SIN`, `COS`, `SQRT`, `READ`, `WRITE`, etc.)
 
-Two assemblers were used to prepare object code for the compiler, one for the Generator program, and one for everything else. We have no documentation or software in any form for either of these assemblers. In order to have a means to create object code from the [compiler source listings](https://archive.computerhistory.org/resources/text/Knuth_Don_X4100/PDF_index/k-1-pdf/k-1-u2196-balgol220compiler.pdf) donated to the Computer History Museum by Professor Donald Knuth, both assemblers had to be reverse-engineered from the listings.
+Two assemblers were used to prepare object code for the compiler, one for the Generator program, and one for everything else. We have no documentation or software in any form for either of these assemblers. Thus, in order to have a means to create object code from the [compiler source listings](https://archive.computerhistory.org/resources/text/Knuth_Don_X4100/PDF_index/k-1-pdf/k-1-u2196-balgol220compiler.pdf) donated to the Computer History Museum by Professor Donald Knuth, both assemblers had to be reverse-engineered from the listings.
 
 This wiki page describes what we term the **BAC-Assembler**, used for all BALGOL modules except the Generator program.
 
@@ -37,7 +37,7 @@ When you open the assembler in a browser, you will see a window similar to this:
 
 ![BAC-Assembler User Interface](images/BAC-Assembler-UI.png)
 
-The interface has two file-picker controls plus additional controls to specify output from the assembler. The large area with scrollbars will display any listing generated during an assembly. The page has a light-yellow background to distinguish it from the [[GEN-Assembler utility|UsingGEN-Assembler]] used for the BALGOL Generator program, as the user interface for both assemblers is almost identical.
+The interface has two file-picker controls plus additional controls to specify output from the assembler. The large area with scrollbars will display any listing generated during an assembly. The page has a light-yellow background to distinguish it from the [[GEN-Assembler utility|UsingGENAssembler]] used for the BALGOL Generator program, as the user interface for both assemblers is almost identical.
 
 The controls at the top of the page are:
 
@@ -45,14 +45,14 @@ The controls at the top of the page are:
   * **List Pass 2** -- If this checkbox is ticked, the assembler will produce a listing during its second pass. This listing includes address assignments and generated object code. This checkbox is ticked by default.
   * **Write Checksum** -- If this checkbox is ticked, the assembler will generate a checksum word for the generated code and output it as an additional word of object code on the medium selected by the next control. It is simply a sum of all the words output by the assembler, ignoring the three high-order bits in sign digits, and discarding any arithmetic overflow.
   * **Output Mode** -- This pull-down list selects the medium to which the generated object code will be written. The choices are:
-    * **No Object** -- No object code will be produced by the assembler. This option may be useful for syntax-only assemblies or to simply generate a listing of the code.
-    * **Loadable Deck** -- Produces a standard 220 "format-6" image of a self-loadable card deck in a separate temporary window. This is the default selection. Each card image holds up to six words of 220 code per card. Each card bootstraps the next card during the load process. The deck is formatted to be loaded from Cardatron input unit 1.
+    * **No Object** -- No object code will be produced by the assembler. This option may be useful for syntax-only assemblies or simply to generate a listing of the code.
+    * **Loadable Deck** -- Produces a standard 220 "format-6" image of a self-loadable card deck in a separate temporary window. This is the default selection. Each card image holds up to six words of 220 code per card. Each card bootstraps the next card during the load process. The deck is formatted to be prepared from Cardatron input unit 1.
     * **BALGOL ML Deck** -- Produces a BALGOL "machine language" card deck image in a separate temporary window. This format also has up to six words of object code per card, but is formatted for use by the BALGOL Object Loader and Generator programs. This is the format in which library routines must be output. See Appendix F of the [BALGOL Reference Manual](http://bitsavers.org/pdf/burroughs/electrodata/220/220-21017_B220_BALGOL_Mar63.pdf) under the heading "PREPARATION OF EXTERNAL PROGRAMS."
     * **Gen MEDIA Deck** -- Produces a Generator Program INPUTMEDIA/OUTPUTMEDIA card deck. This format is used to supply custom input/output routines for use by the compiler and library. It has one word of object code per card, as described in Appendix F of the BALGOL Reference Manual under the heading "INPUT-OUTPUT PROCEDURES."
     * **Object Tape** -- Produces a retro-220 emulator magnetic tape image in a separate temporary window. This image can be saved and used as described in the [[Using Magnetic Tape|UsingMagneticTape]] wiki page.
   * **Extract Listing** -- Clicking this button will select all of the text in the listing area of the assembler page. Once this is done, you can copy/paste the listing text into some other program for printing or saving to disk.
   * **Pre-load Pool** -- This control allows you to specify a JSON file that pre-loads the assembler's literal pool. Its use is optional, and is not normally used for regular 220 programming. See the discussion on [Pre-Loading the Literal Pool](#pre-loading-the-literal-pool) below for more information.
-  * **Load Source & Go** -- This control selects the source file to be assembled. Selecting a file with this control automatically starts the assembly process, so you should establish any other control settings before this using one. See the discussion below on source files for the assembler.
+  * **Load Source & Go** -- This control selects the source file to be assembled. Selecting a file with this control automatically starts the assembly process, so you should establish any other control settings before using this one. See the discussion below on source files for the assembler.
 
 Note that object code output in the form of card decks or magnetic tape is generated in a separate temporary window. From this window you can save the object code text to a local file or copy/paste the text into another program. Once you have captured the object code, simply close the temporary window.
 
@@ -66,7 +66,7 @@ This section describes the syntax and semantics of the notation used by the BAC-
 
 The assembler reads source from ordinary text files. The lines in these files may be delimited by a CR-LF pair, LF only, or CR only. The assembler does not recognize horizontal tab (HT) characters and does not do tab expansion.
 
-Each line in a file contains one machine instruction or assembler pseudo-operator and is laid out as follows:
+Each line in a file contains one machine instruction or assembler pseudo-instruction and is laid out as follows:
 
 |Columns |Description
 |------- |-----------
@@ -84,7 +84,7 @@ Each line in a file contains one machine instruction or assembler pseudo-operato
 
 Symbolic addresses are represented in the assembler by labels. Labels are identifiers that consist of from one to five alphanumeric characters. Labels must begin with a letter and consist only of letters and decimal digits.
 
-By default, the presence of a non-blank symbol in the label field of a source record (columns 5-9) causes the value of the assembler's current address counter to be assigned as the value of that symbol. Certain pseudo-operators may cause the symbol to have a different value, however.
+By default, the presence of a non-blank symbol in the label field of a source record (columns 5-9) causes the value of the assembler's current address counter to be assigned as the value of that symbol. Certain pseudo-instructions may cause the symbol to have a different value, however.
 
 Labels have two forms, global labels and point labels. A global label is any symbol in the label field of a record that is not prefixed with an asterisk (`*`). Such a symbol has global scope throughout the assembly and may appear in the label field only once. The assembler will issue an error if the same global symbol is redefined by appearing more than once in a label field. Global labels used as operands are referred to simply by their symbol.
 
@@ -141,14 +141,14 @@ The BAC-Assembler recognizes the following as primaries (fundamental operands) i
 |_symbol_-      |A backward reference to a point label. The value of the primary is the address of the prior declaration of that point label earlier in the source.
 |+_integer_     |A positive numeric literal. The integer must be unsigned and ten or fewer decimal digits in length. The value of the primary is the address of the word in the literal pool where literal value will be stored. The sign digit of the literal value will be `0` (positive).
 |-_integer_     |A negative numeric literal. Similar to a positive numeric literal, except that the sign digit of the word in the literal pool will be `1` (negative).
-|$_string_$     |A string literal. The value of the primary is the address of the first word of the string data in the literal pool. When used in the operand list for a machine instruction, the string data is limited to five characters (one word). Operands for the `CNST` pseudo-operator may be longer strings. Words in the pool will have a sign of `2`. The `$` characters are string quotes and are not stored in the literal pool. If the string begins with `$$`, however, the second `$` is interpreted as a carriage return character (220 code 16) and stored in the pool. Similarly, the string may end with `$$`, which will cause the first `$` to be interpreted as a carriage return and stored as part of the string. If the length of the quoted string is not a multiple of five characters, the final word will be padded on the right with spaces (220 code 00).
+|$_string_$     |A string literal. The value of the primary is the address of the first word of the string data in the literal pool. When used in the operand list for a machine instruction, the string data is limited to five characters (one word). Operands for the `CNST` pseudo-instruction may be longer strings. Words in the pool will have a sign of `2`. The `$` characters are string quotes and are not stored in the literal pool. If the string begins with `$$`, however, the second `$` is interpreted as a carriage return character (220 code 16) and stored in the pool. Similarly, the string may end with `$$`, which will cause the first `$` to be interpreted as a carriage return and stored as part of the string. If the length of the quoted string is not a multiple of five characters, the final word will be padded on the right with spaces (220 code 00).
 
 
 ### Address Expressions
 
 Each comma-delimited operand for an instruction is a symbolic address expression. These expressions are made up from address primaries and address operators. The two address operators are `+` (addition) and `-` (subtraction).
 
-The value of the expression is computed from the values of the primaries operated upon by the operators. Evaluation of the expression is strictly left-to-right. The resulting value is truncated on the left to a four-digit memory address. If the value is negative, it is converted to its tens-complement value before being truncated (e.g., -123456 would be converted to 6544).
+The value of the expression is computed from the values of the primaries operated upon by the operators. Evaluation of the expression is strictly left-to-right. The resulting value is truncated on the left to a four-digit memory address. If the address is negative, it is converted to its tens-complement value before being truncated (e.g., -123456 would be converted to 6544).
 
 Examples:
 
@@ -178,13 +178,13 @@ The following conventions are used for operands in the table below:
   * `c` -- a control digit used in the Cardatron CWR instruction to specify how the "T relays" are to be set for card machine control.
   * `cccc` or `ccc` -- control digits not used by the instruction. These fields are often used to store addresses for subroutine parameters, constant values, and repetition counts for loops.
   * `d` -- a control or variant digit with a meaning specific to the instruction.
-  * `f` -- a digit indicating the instruction is to execute in a special mode, e.g., that it targets a partial-word (sL) operand field or a whole word.
+  * `f` -- a digit indicating the instruction is to execute in a special mode, e.g., whether it targets a partial-word (sL) operand field or a whole word.
   * `hhu` -- a two-digit head (lane) and one-digit unit number -- a combined field used in some magnetic tape instructions.
   * `k` -- a digit indexing the category code word for magnetic tape scan (MTC, MFC) instructions.
   * `kk` -- the size of a block to be written by magnetic tape write instructions.
   * `nnnn`, `nn`, or `n` -- a count or other parametric value used by the instruction.
   * `r` -- digit used to specify reload-lockout in some Cardatron instructions.
-  * `sL` -- a partial-word designator, used in instructions which operate on a field of digits within a word. `s` is the starting digit number in the word and `L` is the length of the field, starting with the `s` digit and extending to the _left_. A value of `0` for either digit is interpreted as 10. Digits in a word are numbered ` 1234567890`, where ` ` is the sign digit (which cannot be indexed by `s`). In order for the partial-word designator to be valid, the relation (`s+1`) <= `L` must hold.
+  * `sL` -- a partial-word designator, used in instructions that operate on a field of digits within a word. `s` is the starting digit number in the word and `L` is the length of the field, starting with the `s` digit and extending to the _left_. A value of `0` for either digit is interpreted as 10. Digits in a word are numbered `±1234567890`, where `±` is the sign digit (which cannot be indexed by `s`). In order for the partial-word designator to be valid, the relation (`s+1`) <= `L` must hold.
   * `u` -- unit number for an input/output instruction
   * `v` -- a control or variant digit with a meaning specific to the instruction.
 
@@ -296,12 +296,12 @@ The following conventions are used for operands in the table below:
 |`± cccc 67 aaaa`|`HPI`|`[aaaa],[cccc]`  |
 
 
-## Pseudo-Operators
+## Pseudo-Instructions
 
-The BAC-Assembler supports a number of pseudo-operators. These do not represent machine instructions, but instead specify address and location information to the assembler or provide convenient ways to specify constant values and other blocks of data.
+The BAC-Assembler supports a number of pseudo-instructions. These do not represent machine instructions, but instead specify address and location information to the assembler or provide convenient ways to specify constant values and other blocks of data.
 
 
-### Simple Pseudo-Operators
+### Simple Pseudo-Instructions
 
 **`REM`**: A remark or comment. This line in the source will appear on any listings with the `REM` blanked out, but otherwise it is ignored by the assembler.
 
@@ -314,14 +314,14 @@ The BAC-Assembler supports a number of pseudo-operators. These do not represent 
   * The value of the second expression goes in the sL=64 field.
   * The value of the third expression goes in the sL=04 field.
 
-The values of the operand expressions are converted to tens-complement and truncated on the left as necessary to fit into their respective fields. The sign of the word may be specified in column 15 of the source record as usual. Thus, the pseudo-instruction "`F2443 -1,7,654321`" would generate a word with the value "`3 9900 07 4321`."
+The values of the operand expressions are converted to tens-complement if negative and truncated on the left as necessary to fit into their respective fields. The sign of the word may be specified in column 15 of the source record as usual. Thus, the pseudo-instruction "`F2443 -1,7,654321`" would generate a word with the value "`3 9900 07 4321`."
 
 **`F424`**: This pseudo assembles a word from three operand expressions similar to the `F244` pseudo, but the fields are placed into the sL=44, sL=62, and sL=04 fields instead. This is the same layout as a machine instruction word.
 
 **`FINI`**: This pseudo must be the last command in an assembly. Any source records following this one are ignored. The value of the single address expression operand is taken as the address where execution for the program should start. This address is used only when the object code is output as a format-6 card deck.
 
 
-### `CNST` Pseudo-Operator
+### `CNST` Pseudo-Instruction
 
 The `CNST` pseudo assembles a comma-delimited list of numeric and string literals in the operand area (columns 17-72) into consecutive data words. Each element of the list may be one of the following:
 
@@ -335,7 +335,7 @@ A `CNST` pseudo with a blank operand field will cause a single word of zeroes to
 A string literal may be continued across multiple records by leaving the operation code field on the second and subsequent records blank. The text of the string will continue to column 72 on all but the last record, and will resume in column 17 on all but the first record. The closing $-delimiter appears only on the last record. This is the only BAC-Assembler instruction that may cross multiple source records.
 
 
-### `FBGR` Pseudo-Operator
+### `FBGR` Pseudo-Instruction
 
 The `FBGR` pseudo generates Cardatron format bands from a somewhat COBOL PICTURE-like representation of the layout for a card image or print line. Here are some examples from the Compiler Main module:
 
@@ -401,13 +401,13 @@ Output 49 columns of spaces [`49B`] to the line printer. From the first word of 
 
 # Pre-Loading the Literal Pool
 
-This is a feature solely implemented to aid in assembly of the BALGOL compiler and is not something that would be normally useful for other 220 programming. Unless you are recovering an old program such as the BALGOL compiler, you can safely skip this section.
+This is a feature implemented solely to aid in assembly of the BALGOL compiler and is not something that would be normally useful for other 220 programming. Unless you are recovering an old program such as the BALGOL compiler, you can safely skip this section.
 
 Operand fields on an assembler source record may contain literals. Examples of literals are `+1234567`, `-7654321`, `$ALPHA$` (an alphanumeric literal), and address expressions such as `+START+2`. The assembler allocates storage for these literal values and treats each literal value as a symbol that has an associated address. The assembler attempts to assign multiple references to a given literal value at the same address.
 
-Literals are assigned contiguous addresses in an area of memory termed the "literal pool." This pool is allocated at the end of the program, after the `FINI` pseudo-operator is encountered. The order of entries within the pool is something determined by the assembler. We do not know the ordering scheme used by the original assembler -- it was probably determined by the way its symbol table was organized -- so it is not surprising that the BAC-Assembler usually generates words in a literal pool with a different sequence than the original assembler did.
+Literals are assigned contiguous addresses in an area of memory termed the "literal pool." This pool is allocated at the end of the program, after the `FINI` pseudo-instruction is encountered. The order of entries within the pool is something determined by the assembler. We do not know the ordering scheme used by the original assembler -- it was probably determined by the way its symbol table was organized -- so it is not surprising that the BAC-Assembler usually generates words in a literal pool with a different sequence than the original assembler did.
 
-This sequencing difference is not a problem in terms of generating instructions that will execute properly, but it is a problem in terms of matching the listings generated by the BAC-Assembler to the transcription of the original BALGOL listings in order to verify those transcription. That verification is much simpler if the BAC-Assembler can arrange the literal pool the same way the original assembler did.
+This sequencing difference is not a problem in terms of generating instructions that will execute properly, but it is a problem in terms of matching the listings generated by the BAC-Assembler to the transcriptions of the original BALGOL listings in order to verify those transcriptions. That verification is much simpler if the BAC-Assembler can arrange the literal pool words at the same locations as the original assembler did.
 
 Thus, to support verification of the BALGOL transcriptions, BAC-Assembler allows an initial literal pool, including addresses for the literal values, to be specified in advance and pre-loaded prior to the assembly process. The initial literal pool is specified in a text file using JSON notation. This file is termed a "poolSet." As an example, here is the literal pool as transcribed from the listing for the compiler's Main module:
 
@@ -435,7 +435,7 @@ Here is the text of the corresponding poolSet that can be used to pre-load the l
         }
     ]}
 
-A poolSet consists of an object with a single member named `poolSet`. This member must be an array containing at least one object. Only the first element in this array is used; any additional entries in the array are ignored (the [[GEN-Assembler|UsingGEN-Assembler]] supports multiple assembly units, so its `poolSet` arrays may have multiple objects, but this is not supported by BAC-Assembler).
+A poolSet consists of an object with a single member named `poolSet`. This member must be an array containing at least one object. Only the first element in this array is used; any additional entries in the array are ignored (the [[GEN-Assembler|UsingGENAssembler]] supports multiple assembly units, so its `poolSet` arrays may have multiple objects, but this is not supported by BAC-Assembler).
 
 The first object within the array must have two members:
 

@@ -5,10 +5,10 @@ The Burroughs Algebraic Compiler for the 220 (BAC-220 or BALGOL) was composed of
 
   1. The _Generator_ program, used to customize the compiler for specific environments.
   2. The _Compiler Main_ module, which did a one-pass compilation of the BALGOL source program.
-  3. The _Compiler Overlay_ module, which linked library routines and any machine-language routines that were included with the input to the compiler. This module also generated the necessary coding to support overlays and the symbolic dump feature, if used.
+  3. The _Compiler Overlay_ module, which linked to the compiled BALGOL code any library routines and any machine-language routines that were included with the input to the compiler. This module also generated the necessary coding to support overlays and the symbolic dump feature, if used.
   4. The _library routines_ (`SIN`, `COS`, `SQRT`, `READ`, `WRITE`, etc.)
 
-Two assemblers were used to prepare object code for the compiler, one for the Generator program, and one for everything else. We have no documentation or software in any form for either of these assemblers. In order to have a means to create object code from the [compiler source listings](https://archive.computerhistory.org/resources/text/Knuth_Don_X4100/PDF_index/k-1-pdf/k-1-u2196-balgol220compiler.pdf) donated to the Computer History Museum by Professor Donald Knuth, both assemblers had to be reverse-engineered from the listings.
+Two assemblers were used to prepare object code for the compiler, one for the Generator program, and one for everything else. We have no documentation or software in any form for either of these assemblers. Thus, in order to have a means to create object code from the [compiler source listings](https://archive.computerhistory.org/resources/text/Knuth_Don_X4100/PDF_index/k-1-pdf/k-1-u2196-balgol220compiler.pdf) donated to the Computer History Museum by Professor Donald Knuth, both assemblers had to be reverse-engineered from the listings.
 
 This wiki page describes what we term the **GEN-Assembler**, used for the BALGOL Generator program.
 
@@ -35,22 +35,22 @@ When you open the assembler in a browser, you will see a window similar to this:
 
 ![GEN-Assembler User Interface](images/GEN-Assembler-UI.png)
 
-The interface has two file-picker controls plus additional controls to specify output from the assembler. The large area with scrollbars will display any listing generated during an assembly. The page has a light-green background to distinguish it from the [[BAC-Assembler|UsingBAC-Assembler]] used for the other components of the BALGOL compiler, as the user interface for both assemblers is almost identical.
+The interface has two file-picker controls plus additional controls to specify output from the assembler. The large area with scrollbars will display any listing generated during an assembly. The page has a light-green background to distinguish it from the [[BAC-Assembler|UsingBACAssembler]] used for the other components of the BALGOL compiler, as the user interface for both assemblers is almost identical.
 
 The controls at the top of the page are:
 
   * **List Pass 1** -- If this checkbox is ticked, the assembler will produce a listing during its initial pass. The listing will show address assignments but not generated object code. It is not normally useful for regular programming, and the checkbox is not ticked by default.
   * **List Pass 2** -- If this checkbox is ticked, the assembler will produce a listing during its second pass. This listing includes address assignments and generated object code. This checkbox is ticked by default.
   * **Write Checksum** -- If this checkbox is ticked, the assembler will generate a checksum word for the generated code and output it as an additional word of object code on the medium selected by the next control. It is simply a sum of all the words output by the assembler, ignoring the three high-order bits in sign digits, and discarding any arithmetic overflow.
-  * **Output Mode** -- This pull-down list selects the medium to which the generated object code will be written. These options have been copied from the [[BAC-Assembler|UsingBAC-Assembler]], although most of them are not relevant to assembling the Generator program. The choices are:
-    * **No Object** -- No object code will be produced by the assembler. This option may be useful for syntax-only assemblies or to simply generate a listing of the code.
-    * **Loadable Deck** -- Produces a standard 220 "format-6" image of a self-loadable card deck in a separate temporary window. This is the default selection. Each card image holds up to six words of 220 code per card. Each card bootstraps the next card during the load process. The deck is formatted to be loaded from Cardatron input unit 1.
+  * **Output Mode** -- This pull-down list selects the medium to which the generated object code will be written. These options have been copied from the [[BAC-Assembler|UsingBACAssembler]], although most of them are not relevant to assembling the Generator program. The choices are:
+    * **No Object** -- No object code will be produced by the assembler. This option may be useful for syntax-only assemblies or simply to generate a listing of the code.
+    * **Loadable Deck** -- Produces a standard 220 "format-6" image of a self-loadable card deck in a separate temporary window. This is the default selection. Each card image holds up to six words of 220 code per card. Each card bootstraps the next card during the load process. The deck is prepared to be loaded from Cardatron input unit 1.
     * **BALGOL ML Deck** -- Produces a BALGOL "machine language" card deck image in a separate temporary window. This format also has up to six words of object code per card, but is formatted for use by the BALGOL Object Loader and Generator programs. This is the format in which library routines must be output. See Appendix F of the [BALGOL Reference Manual](http://bitsavers.org/pdf/burroughs/electrodata/220/220-21017_B220_BALGOL_Mar63.pdf) under the heading "PREPARATION OF EXTERNAL PROGRAMS."
     * **Gen MEDIA Deck** -- Produces a Generator Program INPUTMEDIA/OUTPUTMEDIA card deck. This format is used to supply custom input/output routines for use by the compiler and library. It has one word of object code per card, as described in Appendix F of the BALGOL Reference Manual under the heading "INPUT-OUTPUT PROCEDURES."
     * **Object Tape** -- Produces a retro-220 emulator magnetic tape image in a separate temporary window. This image can be saved and used as described in the [[Using Magnetic Tape|UsingMagneticTape]] wiki page.
   * **Extract Listing** -- Clicking this button will select all of the text in the listing area of the assembler page. Once this is done, you can copy/paste the listing text into some other program for printing or saving to disk.
   * **Pre-load Pool** -- This control allows you to specify a JSON file that pre-loads the assembler's literal pool. Its use is optional, and is not normally used for regular 220 programming. See the discussion on [Pre-Loading the Literal Pool](#pre-loading-the-literal-pool) below for more information.
-  * **Load Source & Go** -- This control selects the source file to be assembled. Selecting a file with this control automatically starts the assembly process, so you should establish any other control settings before this using one. See the discussion below on source files for the assembler.
+  * **Load Source & Go** -- This control selects the source file to be assembled. Selecting a file with this control automatically starts the assembly process, so you should establish any other control settings before using this one. See the discussion below on source files for the assembler.
 
 Note that object code output in the form of card decks or magnetic tape is generated in a separate temporary window. From this window you can save the object code text to a local file or copy/paste the text into another program. Once you have captured the object code, simply close the temporary window.
 
@@ -64,14 +64,14 @@ This section describes the syntax and semantics of the notation used by the GEN-
 
 The assembler reads source from ordinary text files. The lines in these files may be delimited by a CR-LF pair, LF only, or CR only. The assembler does not recognize horizontal tab (HT) characters and does not do tab expansion.
 
-Each line in a file generally contains one machine instruction or assembler pseudo-operator, but there are exceptions. Lines are laid out as follows:
+Each line in a file generally contains one machine instruction or assembler pseudo-instruction, but there are exceptions. Lines are laid out as follows:
 
 |Columns |Description
 |------- |-----------
 |1-4     |Ignored by the assembler. In the original assembler, they would have been used for Cardatron format band selection.
-|5-72    |Blank, or a symbolic label, or a point label (*label). If the label extends beyond column 14, then the override sign and mnemonic op code must start on the next line in column 16.
-|16      |Override sign digit (0-9, +, -). The digit in this column sets the sign digit in the word. Note that this column may contain a "`(`", which indicates definition of a literal numeric value for the word at that location.
-|17-24   |Symbolic operation code (standard 220 mnemonics). See the discussion on "Constant Lists" in the [Pseudo Operators](#pseudo-operators) section below.
+|5-72    |Blank, or a symbolic label, or a point label. If the label extends beyond column 14, then the override sign and mnemonic op code must start on the next line in column 16.
+|16      |Override sign digit (0-9, +, -). The digit in this column sets the sign digit in the word. Note that this column may contain a "`(`", which indicates definition of a constant numeric value for the word at that location.
+|17-24   |Symbolic operation code (standard 220 mnemonics). See the discussion on "Constant Lists" in the [Pseudo-Instructions](#pseudo-instructions) section below.
 |25-72   |Operands and comments. Operand fields are delimited by commas. The first space terminates the operands. Any text after the space is ignored by the assembler and may be used for comments.
 |73-80   |Card sequence number and identification. These columns are ignored by the assembler.
 
@@ -80,7 +80,7 @@ Each line in a file generally contains one machine instruction or assembler pseu
 
 Symbolic addresses are represented in the assembler by labels. Labels are identifiers that consist of from one to 68 characters.
 
-Columns 5-14 of a line must either be blank or the label for that line must begin in column 5. If the label extends beyond column 14, then the rest of the instruction must be continued starting on the next line. By default, the presence of a non-blank symbol in the label field of a source line causes the value of the assembler's current address counter to be assigned as the value of that symbol. Certain pseudo-operators may cause the symbol to have a different value, however.
+Columns 5-14 of a line must either be blank or the label for that line must begin in column 5. If the label extends beyond column 14, then the rest of the instruction must be continued starting on the next line. By default, the presence of a non-blank symbol in the label field of a source line causes the value of the assembler's current address counter to be assigned as the value of that symbol. Certain pseudo-instructions may cause the symbol to have a different value, however.
 
 Labels have two forms, global labels and point labels.
 
@@ -116,7 +116,7 @@ Both global label and point label symbols in the label field of a line may be fo
 
 Without the offset value, the label `CDR` would have the value 1525. The offset indicates, however, that the label is being declared six words early, so the value of `CDR` is actually 1525+6 = 1521.
 
-This features is especially useful with Cardatron format bands (the `FORMAT` pseudo-instruction). Format bands occupy a block of 29 words and are loaded into the Cardatron using the CRF and CWF instructions. Both instructions must address the _last_ word of the block, however, so it is common to see a declaration like this, which assigns the label `ALFORMAT` the value 1493+28 = 1521:
+This feature is especially useful with Cardatron format bands (the `FORMAT` pseudo-instruction). Format bands occupy a block of 29 words and are loaded into the Cardatron using the CRF and CWF instructions. Both instructions must address the _last_ word of the block, however, so it is common to see a declaration like this, which assigns the label `ALFORMAT` the value 1493+28 = 1521:
 
                                  ALFORMAT-28
     1493  3 3333 33 3333                     FORMAT  INPUT,16(T5A)
@@ -138,24 +138,24 @@ The GEN-Assembler recognizes the following as primaries (fundamental operands) i
 |`$`            |Current value of the assembler's location counter, i.e., the address of the instruction being assembled.
 |_integer_      |An unsigned decimal literal. The value of the primary is the value of the integer. Such primaries are used for several purposes, depending on the instruction being assembled and the relative position in the list of operands. Uses include absolute memory addresses, offsets to symbolic addresses, unit numbers in I/O instructions, and other variant field values.
 |_symbol_       |An alphanumeric symbol referring to a global label. The value of the primary is the address at which the symbol was defined in a label field.
-|_integer_F     |A forward reference to a numeric point label. The value of the primary is the address of the next declaration of that point label later in the source.
-|_integer_B     |A backward reference to a numeric point label. The value of the primary is the address of the prior declaration of that point label earlier in the source.
+|*integer*F     |A forward reference to a numeric point label. The value of the primary is the address of the next declaration of that point label later in the source.
+|*integer*B     |A backward reference to a numeric point label. The value of the primary is the address of the prior declaration of that point label earlier in the source.
 |`(`_expression_`)`|An operand expression (see below). The value of the primary is the value of the expression.
 |`=`_expression_`=`|A literal. The value of the primary is the address of the word in the literal pool where the value of the expression will be stored.
 |_expression_`(`sL`)`|The value of the primary is a word of zeroes with the value of the expression inserted into the field designated by "sL." See the definition of "sL" in the section below on [Machine Instructions](#machine-instructions).
-|`='`_string_`='`|A string literal. The value of the primary is the address of the first word of the string data in the literal pool. When used in the operand list for a machine instruction, the string data is limited to five characters (one word). Operands for the SPO instruction are an exception to this, and are discussed in the notes for that instruction. Operands for "literal list" declarations may also be longer strings. Words in the pool will have a sign of `2`. The "`'`" characters are string quotes and are not stored in the literal pool. If the length of the quoted string is not a multiple of five characters, the final word will be padded on the right with spaces (220 code 00).
+|`='`_string_`'=`|A string literal. The value of the primary is the address of the first word of the string data in the literal pool. When used in the operand list for a machine instruction, the string data is limited to five characters (one word). Operands for the SPO instruction are an exception to this, and are discussed in the notes for that instruction. Operands for "constant list" declarations may also be longer strings. Words in the pool will have a sign of `2`. The "`'`" characters are string quotes and are not stored in the literal pool. If the length of the quoted string is not a multiple of five characters, the final word will be padded on the right with spaces (220 code 00).
 
 
 ### Operand Expressions
 
-Each comma-delimited operand for an instruction is a symbolic expression. An expression consists of an address primary by itself or two address primaries separated by an operator. The valid operators are:
+Each comma-delimited operand for an instruction is a symbolic expression. An expression consists of an operand primary by itself or two operand primaries separated by an operator. The valid operators are:
   * **`+ `** Addition
   * **`- `** Subtraction
   * **`**`** Multiplication
   * **`/ `** Integer division
   * **`//`** Integer remainder.
 
-The value of the expression is computed from the values of the primaries operated upon by the operators. Evaluation of the expression is strictly left-to-right except where parenthesized expression dictate a different order. When an expression represents a memory address, the resulting value is truncated on the left to a four-digit memory address. If the expression value is negative, it is converted to its tens-complement value before being truncated (e.g., -123456 would be converted to 6544).
+The value of the expression is computed from the values of the primaries operated upon by the operators. Evaluation of the expression is strictly left-to-right except where parenthesized expressions dictate a different order. When an expression represents a memory address, the resulting value is truncated on the left to a four-digit memory address. If the address is negative, it is converted to its tens-complement value before being truncated (e.g., -123456 would be converted to 6544).
 
 Examples:
 
@@ -180,7 +180,7 @@ The bulk of the source records fed to the assembler will typically be those repr
 
 The table below shows the number and type of operands the assembler normally expects for each mnemonic op code. Operands in square brackets are optional and may be omitted. If an operand in the middle of the list is omitted, its comma must be retained, although commas for omitted operands at the end of the list may also be omitted. Unless noted otherwise below, the value of omitted operands is zero.
 
-Additional operands may be appended to the list of standard operands defined for each op code below. These must also be delimited by commas. In addition, each of these additional operands must be followed by a partial-word designator (sL) enclosed in parentheses. This causes the value of the operand to be placed into the assembled word in the field specified by sL, overwriting any digits that may have been placed there by earlier operands in the list. This syntax is typically used to insert addresses or constants into unused digits of the instruction. For example, the following instruction generates the word `0 1370 00 7310`:
+Additional operands may be appended to the list of standard operands defined for each op code below. These must also be delimited by commas. In addition, each of these additional operands must be followed by a partial-word designator (sL) enclosed in parentheses. This causes the value of the operand to be placed into the assembled word in the field specified by sL, overwriting any digits that may have been placed there by earlier operands in the list. This syntax is typically used to insert addresses or constants into unused digit positions of the instruction. For example, the following instruction generates the word `0 1370 00 7310`:
 
             HLT     7310,1370(44)
 
@@ -190,13 +190,13 @@ The following conventions are used for operands in the op code table below:
   * `b` -- Cardatron format band number.
   * `c` -- a control digit used in the Cardatron CWR instruction to specify how the "T relays" are to be set for card machine control.
   * `d` -- a control or variant digit with a meaning specific to the instruction.
-  * `f` -- a digit indicating the instruction is to execute in a special mode, e.g., that it targets a partial-word (sL) operand field or a whole word.
+  * `f` -- a digit indicating the instruction is to execute in a special mode, e.g., whether it targets a partial-word (sL) operand field or a whole word.
   * `hhu` -- a two-digit head (lane) and one-digit unit number -- a combined field used in some magnetic tape instructions.
   * `k` -- a digit indexing the category code word for magnetic tape scan (MTC, MFC) instructions.
   * `kk` -- the size of a block to be written by magnetic tape write instructions.
   * `nnnn`, `nn`, or `n` -- a count or other parametric value used by the instruction.
   * `r` -- digit used to specify reload-lockout in some Cardatron instructions.
-  * `sL` -- a partial-word designator, used in instructions which operate on a field of digits within a word. `s` is the starting digit number in the word and `L` is the length of the field, starting with the `s` digit and extending to the _left_. A value of `0` for either digit is interpreted as 10. Digits in a word are numbered ` 1234567890`, where `±` is the sign digit (which cannot be indexed by `s`). In order for the partial-word designator to be valid, the relation (`s+1`) <= `L` must hold.
+  * `sL` -- a partial-word designator, used in instructions that operate on a field of digits within a word. `s` is the starting digit number in the word and `L` is the length of the field, starting with the `s` digit and extending to the _left_. A value of `0` for either digit is interpreted as 10. Digits in a word are numbered `±1234567890`, where `±` is the sign digit (which cannot be indexed by `s`). In order for the partial-word designator to be valid, the relation (`s+1`) <= `L` must hold.
   * `u` -- unit number for an input/output instruction
   * `v` -- a control or variant digit with a meaning specific to the instruction.
 
@@ -317,7 +317,7 @@ The operand for the SPO instruction (op code 09) can take two forms:
 A SPO string is composed of one or more string segments. The segments are written one after the other, without intervening spaces or punctuation (except in the case of multi-line strings as discussed below). The assembler concatenates these segments into one contiguous string of words in the literal pool. The segments may cross word boundaries and start and end in the middle of a word. The assembler automatically inserts the address of the first word and the total number of words into the instruction.
 
 String segments consist of literal strings and the following letter codes:
-  * `'_string_'` -- a literal string bounded by single quotes. Unlike most other uses of string literals, this string may be more than five characters in length.
+  * `'*string*'` -- a literal string bounded by single quotes. Unlike most other uses of string literals, this string may be more than five characters in length.
   * **`R`** -- a carriage-return character (220 code 16). This performs a new-line function.
   * **`L`** -- a form-feed character (220 code 15).
   * **`T`** -- a horizontal tabulation character (220 code 26).
@@ -329,12 +329,12 @@ SPO strings may continue across multiple source lines by dividing them at segmen
                     ' OF ONE HUNDRED'RRRI
 
 
-## Pseudo-Operators
+## Pseudo-Instructions
 
-The GEN-Assembler supports a number of pseudo-operators. These do not represent machine instructions, but instead specify address and location information to the assembler or provide convenient ways to specify constant values and other blocks of data.
+The GEN-Assembler supports a number of pseudo-instructions. These do not represent machine instructions, but instead specify address and location information to the assembler or provide convenient ways to specify constant values and other blocks of data.
 
 
-### Simple Pseudo-Operators
+### Simple Pseudo-Instructions
 
 **`REM`**: A remark or comment. This line in the source will appear on any listings with the `REM` blanked out, but otherwise it is ignored by the assembler.
 
@@ -346,11 +346,11 @@ The GEN-Assembler supports a number of pseudo-operators. These do not represent 
 
 Internally, `PLACE` defines an offset to the current `ORIGIN` value, which the assembler uses to position words in the assembled memory image. Initially, this offset is zero. Upon encountering a `PLACE` pseudo, the assembler computes the offset as the value of the `PLACE` operand expression minus the current location counter.
 
-**`PLACED`** This pseudo cancels the effect of a prior `PLACE` pseudo and resets the location counter offset to zero.
+**`PLACED`** This pseudo cancels the effect of a prior `PLACE` pseudo and resets the memory location offset to zero.
 
 **`FORGET`**: If the operand to this pseudo is the symbol `NAMES`, the pseudo clears the assembler's symbol table. This is typically used when one assembled memory image must be created from multiple assemblies, as is the case with the Generator program. Specifying any other operand for this pseudo is an error.
 
-**`FILL`**: This pseudo stores one or more copies of a word value starting at the current location counter. The first operand is a constant numeric expression for the word value. The second operand must be a constant numeric expression for the number of words to be stored.
+**`FILL`**: This pseudo stores one or more copies of a word value starting at the current location. The first operand is a constant numeric expression for the word value. The second operand must be a constant numeric expression for the number of words to be stored.
 
 **`POOL`**: This pseudo may be used at most once in an assembly. It causes the assembler's literal pool to be output at the current location. If this pseudo is not present in an assembly, the literal pool is output when the assembler encounters the next `END` or `FORGET NAMES` pseudo.
 
@@ -362,7 +362,7 @@ where `XXXXX`, `XXXXX.1`, and `XXXXX.#` are global labels and `#` is a literal i
 
 **`DJ`** -- This pseudo defines a template for assembling words from multiple subfields. The template is used by the `J` pseudo discussed below. This pseudo takes as an operand a string of decimal digits that represents a list of partial-word sL pairs. Each sL pair defines a field to be used by the `J` pseudo.
 
-** `J` -- This pseudo assembles a word from multiple subfields. The subfields are defined by the most recent `DJ` pseudo encountered. Oddly, the order of the pairs in the `DJ` operand is the reverse of the order of the `J` operands they define. For example, the following `DJ` defines fields 22, 86, and 02. However, `J` uses them in the reverse order, 02, 86, and 22. Thus the following will generate the word value `0 1234 56 7890`.
+**`J`**  -- This pseudo assembles a word from multiple subfields. The subfields are defined by the most recent `DJ` pseudo encountered. Oddly, the order of the pairs in the `J` operand is the reverse of the order of the operands defined by `DJ`. For example, the following `DJ` defines fields 22, 86, and 02. However, `J` uses them in the reverse order, 02, 86, and 22. Thus the following will generate the word value `0 1234 56 7890`.
 
             DJ      228602
             J       90,345678,12
@@ -372,8 +372,8 @@ where `XXXXX`, `XXXXX.1`, and `XXXXX.#` are global labels and `#` is a literal i
 
 ### Constant Lists
 
-Constant values and lists of constant values may be defined at any point in the assembly source. There is no explicit pseudo operator to do this. Instead, the constant value is written starting either in the sign position (column 16) or the first position of the op code field (column 17). The constant value may be a numeric literal or an expression involving literals and symbols. The following rules apply:
-  1. If the sign position is blank, the sign will be zero unless the first expression in the list has 11 or more significant digits.
+Constant values and lists of constant values may be defined at any point in the assembly source. There is no explicit pseudo-instruction to do this. Instead, the constant value is written starting either in the sign position (column 16) or the first position of the op code field (column 17). The constant value may be a numeric literal or an expression involving literals and symbols. The following rules apply:
+  1. If the sign position is blank or `+`, the sign will be zero unless the first expression in the list has 11 or more significant digits.
   2. If the sign position is "`-`", a 1 will be XOR-ed will be low-order bit of the sign digit for the value of the expression.
   3. If the sign position is numeric, the first value of the list is parsed starting in the sign position. Unless the parsed value has 11 or more significant digits, the sign of the resulting word will be zero.
   4. If the sign position is "`(`", the first value of the list is parsed as an expression enclosed in parentheses.
@@ -406,7 +406,7 @@ Here are some examples from the Generator program and the word values they gener
     2454  1 0000 31 0042                    -(((MAMAX+4)/100)(04)+((MAMAX+4)//100)(64))
 
 
-### `FORMAT` Pseudo-Operator
+### `FORMAT` Pseudo-Instruction
 
 The `FORMAT` pseudo generates Cardatron format bands from a somewhat COBOL PICTURE-like representation of the layout for a card image or print line. Here are some examples from the Compiler Main module:
 
@@ -472,13 +472,13 @@ Output 49 columns of spaces [`49B`] to the line printer. From the first word of 
 
 # Pre-Loading the Literal Pool
 
-This is a feature solely implemented to aid in assembly of the BALGOL Generator program and is not something that would be normally useful for other 220 programming. Unless you are recovering an old program such as the Generator, you can safely skip this section.
+This is a feature implemented solely to aid in assembly of the BALGOL Generator program and is not something that would be normally useful for other 220 programming. Unless you are recovering an old program such as the Generator, you can safely skip this section.
 
 Operand fields on an assembler source record may contain literals. Examples of literals are `=1234567=`, `=-7654321=`, `='ALPHA'=` (an alphanumeric literal), and address expressions such as `=START+2=`. The assembler allocates storage for these values and treats each literal value as a symbol that has an associated address. The assembler attempts to assign multiple references to a given literal value at the same address.
 
-Literals are assigned contiguous addresses in an area of memory termed the "literal pool." This pool is allocated at the point a `POOL` pseudo operator is encountered, or at the end of the program, after an `END` or `FORGET NAMES` pseudo-operator is encountered. The order of entries within the pool is something determined by the assembler. We do not know the ordering scheme used by the original assembler -- it was probably determined by the way its symbol table was organized -- so it is not surprising that the GEN-Assembler usually generates words in a literal pool with a different sequence than the original assembler did.
+Literals are assigned contiguous addresses in an area of memory termed the "literal pool." This pool is allocated at the point a `POOL` pseudo-instruction is encountered, or at the end of the program, after an `END` or `FORGET NAMES` pseudo-instruction is encountered. The order of entries within the pool is something determined by the assembler. We do not know the ordering scheme used by the original assembler -- it was probably determined by the way its symbol table was organized -- so it is not surprising that the GEN-Assembler usually generates words in a literal pool with a different sequence than the original assembler did.
 
-This sequencing difference is not a problem in terms of generating instructions that will execute properly, but it is a problem in terms of matching the listing generated by the GEN-Assembler to the transcription of the original Generator program listing in order to verify that transcription. That verification is much simpler if the GEN-Assembler can arrange the literal pool the same way the original assembler did.
+This sequencing difference is not a problem in terms of generating instructions that will execute properly, but it is a problem in terms of matching the listing generated by the GEN-Assembler to the transcription of the original Generator program listing in order to verify that transcription. That verification is much simpler if the GEN-Assembler can arrange the literal pool words at the same locations as the original assembler did.
 
 Thus, to support verification of the Generator transcription, GEN-Assembler allows an initial literal pool, including addresses for the literal values, to be specified in advance and pre-loaded prior to the assembly process. The initial literal pool is specified in a text file using JSON notation. This file is termed a "poolSet." As an example, here is the first part of the literal pool as transcribed from the listing for the Generator program:
 

@@ -16,6 +16,8 @@ Click on a link below or select from the table of contents to the right to show 
   * The Burroughs Algebraic Compiler (BAC-220, BALGOL)
       * [[Using the BALGOL Compiler|UsingBALGOL]]
       * [[Building the BALGOL Compiler|BuildingBALGOL]]
+      * [[Using the BAC-Assembler|UsingBACAssembler]]
+      * [[Using the GEN-Assembler|UsingGENAssembler]]
 
 
 
