@@ -326,6 +326,6 @@ This program computes the Dirichlet Problem for a bean-shaped region. It is base
 This program computes sets of values for some compiler Library functions. It was written as a test of the arithmetic logic in the retro-220 emulator and of the transcription of the Library routines. It also includes results from an experimental version of the retro-220 emulator that rounds after floating addition/subtraction.
 
 
-## [Library-Test-1](https://github.com/pkimpel/retro-220/tree/master/software/BALGOL/BALGOL-Examples/Simpsons-Rule)
+## [Simpsons-Rule](https://github.com/pkimpel/retro-220/tree/master/software/BALGOL/BALGOL-Examples/Simpsons-Rule)
 
-This program to computes the integral of an arbitrary single-argument function between between two points using Simpson's Rule. This example has been adapted to BALGOL from the one at the end of the Algol-58 "Preliminary Report--International Algorithmic Language", Communications of the ACM, Volume 1, Number 12 (December 1958), pages 8-22. It also illustrates the use of the MONITOR declaration to trace variable assignments.
+This program computes the integral of an arbitrary single-argument function between between two points using Simpson's Rule. This example has been adapted to BALGOL from the one at the end of the Algol-58 "Preliminary Report--International Algorithmic Language", Communications of the ACM, Volume 1, Number 12 (December 1958), pages 8-22. It also illustrates the use of the MONITOR declaration to trace variable assignments.
