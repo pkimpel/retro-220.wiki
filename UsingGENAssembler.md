@@ -254,7 +254,7 @@ The following conventions are used for operands in the op code table below:
 |`± sL00 36 aaaa`|`BZA`|`aaaa[/sL]`     |
 |`± sLnn 37 aaaa`|`BFR`|`aaaa/sL,nn`    |
 |`± sL00 37 aaaa`|`BZR`|`aaaa[/sL]`     |
-|`± u000 38 aaaa`|`BCS`|`aaaa,[u]`      |
+|`± u000 38 aaaa`|`BCS`|`aaaa,u`        |
 |`± 0000 39 aaaa`|`SOR`|`[aaaa]`        |
 |`± 0001 39 aaaa`|`SOH`|`[aaaa]`        |
 |`± 0002 39 aaaa`|`IOM`|`aaaa`          |

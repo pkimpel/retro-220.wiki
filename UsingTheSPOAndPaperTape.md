@@ -73,7 +73,11 @@ The emulator implements a subset of the controls that a real reader had. The con
 
   * **REMOTE/LOCAL** -- this switch determines whether the reader is on line or off line. The emulator always initializes the reader in **LOCAL** mode. When the reader is on line, the blue **READY** lamp is lit.
   * **HI/LOW SPEED** -- this switch controls the speed of the reader. High speed is 1000 characters/second; low speed is 500 characters/second. This switch can be changed at any time, even while the reader is operating. The emulator persists the setting over emulator restarts.
+  * **REWIND** -- Rewinds the current tape (actually the internal tape image buffer) to the beginning. The rewind speed is ten times the reading speed. This button only works when the reader is in **LOCAL** mode.
+  * **UNLOAD** -- Unloads the current tape image and clears the tape image buffer. This button also only works when the reader is in **LOCAL** mode.
   * **UNIT DESIGNATE** -- this pull-down list specifies the unit number to which the reader will respond. The list has an additional selection, **OFF**, which effectively places the reader off line.
+
+Under the **UNIT DESIGNATE** control is a number that indicates the number of words read from the tape image buffer. This is reset when the **REWIND** or **UNLOAD** buttons are clicked, or when a new tape image is loaded after the current image buffer has been read to its end.
 
 Below these controls is a file picker that is used to load tape image files into the reader. Its use is discussed in the section below on loading a tape image.
 
@@ -154,10 +158,23 @@ A tape image file with mixed numeric and alphanumeric words looks like this:
 
 Non-printing control characters are represented by certain ASCII substitutions:
 
-  * `_` translates to the "blank" (non-printing) character (code 02)
-  * `^` translates to form-feed (code 15).
-  * `|` translates to carriage-return (code 16)
-  * `~` translates to horizontal tab (code 26)
+|ASCII|220 Code|IBM 046|Description|
+|-----|--------|-------|-----------|
+|`_` |02|SP 1|The non-printing character|
+|`>` |05|PI 5||
+|`\` |06|SP 2||
+|`]` |12|PI 2||
+|`^` |15|PI 6|Form-feed|
+|`\|`|16|CR|Carriage-return (new line)|
+|`?` |17|ERROR|Error code (invalid punch pattern)|
+|`{` |22|PI 3||
+|`}` |25|PI 4||
+|`~` |26|SKIP|Horizontal tab|
+|`:` |27|EC 2|End card 2|
+|`[` |32|PI 1||
+|LF  |35|PI 7|End-of-Word code (represented by an ASCII line delimiter, CR/LF or LF)|
+|`"` |36|EC 1|End card 1|
+|\`  |37|CT|Correct tab|
 
 The 220 could read paper tapes in two formats. The standard format illustrated above read the sign as the first digit of a word, followed by the digits or characters from highest to lowest sequence. The "inverse" format read the sign as the last digit of a word. This format was implemented for compatibility with certain types of paper-tape equipment. Because the sign is read last in the inverse format, alphanumeric translation is not possible.
 

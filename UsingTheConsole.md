@@ -97,6 +97,15 @@ The right-most group in this row contains switches used primarily for debugging.
     1. After the word at memory address 0000 has been stored, the Processor branches to location 0001 and begins automatic execution.
   * **TCU CLEAR** -- Clicking this momentary switch clears the Magnetic Tape Control Unit and allows it to restart an operation after a Magnetic Tape Subsystem error halt. It has the same effect as clicking the **CLEAR** switch on the Magnetic Tape Control Unit.
 
+There are two pseudo buttons on the main panel that were not present on a real 220 and that do not normally display, but are useful for operating the emulator:
+
+![220 Supervisory Panel Pseudo Buttons](images/ControlConsoleHiddenButtons.png)
+
+The "buttons" are actually blank caption boxes over positions where there is no switch or indicator lamp. The captions for these are not normally visible, but will become so when you hover over them.
+
+ * **LOAD CARD** -- This "button" is on the right of the **OPERATION** group of indicators in the center of the panel. Clicking this caption box will clear the system, load a read instruction for Cardatron unit #1 (1000 60 0000) into the C register, and set the **EXECUTE** toggle. It is useful for initializing the system to load a program from cards.
+ * **CLEAR MEMORY** -- This "button" is on the far right of the **COMPARISON** indicators. Clicking this caption box will clear the entire system memory to zeroes. It will not affect any of the registers.
+
 
 ## Interval Timer
 

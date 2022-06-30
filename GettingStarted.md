@@ -1,4 +1,4 @@
-# Getting Started With the retro-220 Emulator
+# Getting Started with the retro-220 Emulator
 
 
 The retro-220 emulator is an implementation of the Burroughs 220 computer system. The 220 was a late-1950s, vacuum tube, decimal, core-memory system. This page describes how to set up the emulator.
@@ -10,9 +10,9 @@ The emulator runs in a standard graphical web browser. It is written entirely in
 
 To set up and use the web-based emulator, you will need to do the following things, which are discussed in more detail in the sections below:
 
-  * Use a suitable web browser -- at present, that means Mozilla Firefox, Google Chrome, or Apple Safari. See the following section on [The Web Browser](#the-web-browser).
-  * Optionally, download and set up the emulator files on a web server. Instead of using your own web server, you can run the emulator from our hosting site. See the following sections on [The Web Server](#the-web-server) and [The Emulator Files](#the-emulator-files).
-  * In your web browser, access the **`webUI/B220.html`** home page from the web server to run the emulator. See the following section on [Starting the Emulator](#starting-the-emulator).
+  * Use a suitable web browser -- at present that means Mozilla Firefox, Google Chrome, Apple Safari, or the newer version of Microsoft Edge that is based on WebKit. See the following section on [The Web Browser](#the-web-browser).
+  * Optionally, download and set up the emulator files on a web server. Instead of using your own web server, however, you can run the emulator from our hosting site. See the following sections on [The Web Server](#the-web-server) and [The Emulator Files](#the-emulator-files).
+  * In your web browser, access the **`webUI/B220.html`** home page on the web server to run the emulator. See the following section on [Starting the Emulator](#starting-the-emulator).
 
 
 ## The Web Browser
@@ -28,11 +28,11 @@ The retro-220 emulator pushes the limits in several areas of current web-browser
   * HTML `<meter>` element
   * `IndexedDB` API (used only with the DataFile tape unit)
 
-The emulator has been tested and works in Mozilla Firefox (version 21 and above) and Google Chrome (version 35 and above) for Windows, Linux, and Apple OS X. Somewhat earlier versions of these browsers may also work. The emulator has also been tested and works in Apple Safari 9.0.2 for OS X, and may work in some versions of Safari 8. The emulator does not presently work in Microsoft Internet Explorer (at least through IE11) or Edge (in Windows 10).
+The emulator has been tested and works in Mozilla Firefox (version 21 and above) and Google Chrome (version 35 and above) for Windows, Linux, and Apple OS X. Somewhat earlier versions of these browsers may also work. The emulator has also been tested and works in Apple Safari 9.0.2 for OS X, and may work in some versions of Safari 8. The emulator does not work in Microsoft Internet Explorer or the original versions of Microsoft Edge. It should work with the newer versions of Edge that are based on WebKit.
 
 Note that the windows the emulator opens are considered by most browsers to be "pop-ups." Most browsers are configured by default to inhibit pop-up windows from opening, but allow you to override this for specific web sites. Thus, you will need to disable pop-up blocking for the site from which you run the emulator.
 
-You will need a reasonably powerful workstation for the browser. Emulation of the 220 instructions requires almost nothing, but update of the panels and I/O device windows can be very graphics-intensive, and requires a fair amount of horsepower. Any standard PC manufactured since 2010 should be adequate. It also helps to have a good-sized display, as the Control Console window is rather large.
+You will need a reasonably powerful workstation for the browser. Emulation of the 220 instructions requires almost nothing, but update of the panels and I/O device windows can be graphics-intensive, and requires a fair amount of horsepower. Any standard PC manufactured since 2010 should be adequate. It also helps to have a good-sized display, as the Control Console window is rather large.
 
 ## The Web Server
 
@@ -42,7 +42,7 @@ The easiest way to use the emulator is to load it from the web site we have set 
 
 The web server is needed only to load the emulator into your local workstation. Once the emulator is loaded and running, it requires no further access to the server.
 
-If you choose not to use our hosting site, or some other site that is already set up to serve the emulator files, you will need to configure a web server and load the emulator files to it. See the appendix [Setting Up a Web Server](#setting-up-a-web-server) for the necessary information.
+If you choose not to use our hosting site, or some other site that is already set up to serve the emulator files, you will need to configure a web server and load the emulator files to it. See the appendix [Setting Up a Web Server](#setting-up-a-web-server) for the necessary information. The emulator will likely not run directly from your local file system, although it can be turned into a standalone application using [Electron](https://www.electronjs.org/).
 
 
 # Starting the Emulator
@@ -66,7 +66,7 @@ The emulator home page should look similar to this:
 
 When you start the emulator, it will open an additional window for the Control Console, plus a window for each of the peripheral devices in the system configuration. Some overlap of windows is inevitable, and depending on the size of your display screen, some windows may be hidden by others. All of the windows are resizable, and may be moved around your screen in any way you wish.
 
-You may _minimize_ any of the windows, but **_do not close them_** -- there is no way to reopen the windows later without shutting down and restarting the emulator. The emulator _may_ display an alert if you attempt to close one if its windows, but this is browser-dependent. Most modern browsers will display a close alert only if you have previously interacted with the window in some way, e.g., clicked on one of its elements.
+You may _minimize_ any of the windows, but **_do not close them_** -- there is no way to reopen the windows later without shutting down and restarting the emulator. The emulator _may_ display an alert if you attempt to close one of its windows, but this is browser-dependent. Most modern browsers will display a close alert only if you have previously interacted with the window in some way, e.g., clicked on one of its elements.
 
 In addition, while the emulator is running, it is not a good idea to minimize the emulator home page or make another tab active in the window that contains the home page. Current versions of at least Firefox and Chrome slow down the execution of scripts running from minimized windows or inactive tabs, which in turn will cause the emulator to run _very_ slowly. It is best to open the home page in its own window.
 
@@ -114,7 +114,7 @@ Since the retro-220 emulator user interface is designed to mimic the consoles an
 Emulator operation and some background on the 220 system are also described in the following article on Tom Sawyer's 205 and 220 blog:
 
   * [Introducing the Burroughs 220](http://datatron.blogspot.com/2018/02/introducing-burroughs-220.html).
-  * [Introducing the retro-220 Emulator](http://datatron.blogspot.com/2018/06/introducing-retro-220-emulator.html) gives background on development of the emulator. It also describes how to use the Control Consoles and peripheral input/outut devices.
+  * [Introducing the retro-220 Emulator](http://datatron.blogspot.com/2018/06/introducing-retro-220-emulator.html) gives background on development of the emulator. It also describes how to use the Control Consoles and peripheral input/output devices.
 
 <!--
   * [Using the retro-205 Cardatron](http://datatron.blogspot.com/2015/03/using-retro-205-cardatron.html) describes the interface for punched-card equipment.
@@ -140,7 +140,7 @@ If you need a small, simple web server to host the emulator locally, we have had
 
 Unless you are running your web server on the same workstation as your web browser, you do not need to download or store the emulator scripts on your workstation. You load it as you would any other web page.
 
-If you want to set up your own web server, the easiest way to obtain the emulator files is to download them from [our GitHub project repository](https://github.com/pkimpel/retro-220). You can clone the project with Git or Subversion, or download a ZIP archive of the files. To do this, click the green **Clone or download** button on the right-hand side of the page:
+If you want to set up your own web server, the easiest way to obtain the emulator files is to download them from [our GitHub project repository](https://github.com/pkimpel/retro-220). You can clone the project with Git or Subversion, or download a ZIP archive of the files. To do this, click the green **Code** button on the right-hand side of the page and select **Download ZIP**:
 
 ![GitHub Download](images/GitHub-Clone-Download.png)
 
